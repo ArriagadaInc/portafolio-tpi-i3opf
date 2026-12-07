@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Portafolio tecnológico TPI</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    color-scheme:light;
+    --tinta:#14233b; --tinta-2:#43506a; --tenue:#667187;
+    --fondo:#eef1f5; --papel:#ffffff; --linea:#d8dee8; --rejilla:#e8ebf1;
+    --hacer:#00b894; --apuesta:#257de0; --rapida:#f47230; --postergar:#8a93a3;
+    --hacer-t:#e7f7f3; --apuesta-t:#e9f2fc; --rapida-t:#fdf0e9; --postergar-t:#e6e9ee;
+    --aviso:#fff4d6; --aviso-linea:#e3b341;
+    --ej1:#7a5cc7; --ej2:#0f8f9d; --ej3:#b7861c;
+    --titulo:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+    --texto:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --tinta:#eef2f8; --tinta-2:#c2cbdb; --tenue:#929db1;
+      --fondo:#0e131c; --papel:#171e2a; --linea:#2c3647; --rejilla:#252e3d;
+      --hacer:#00a888; --apuesta:#338ced; --rapida:#e76624; --postergar:#7d8799;
+      --hacer-t:#11262a; --apuesta-t:#132238; --rapida-t:#2a1d19; --postergar-t:#1d2431;
+      --aviso:#332a10; --aviso-linea:#8a6d1d;
+      --ej1:#9d84e0; --ej2:#2fb4c3; --ej3:#d9a93a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 var(--texto)}
+  .ancho{max-width:1480px;margin:0 auto;padding:0 24px}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--apuesta);outline-offset:2px}
+  h1,h2,h3{font-family:var(--titulo);font-weight:600;margin:0;line-height:1.1}
+  [hidden]{display:none!important}
+
+  header.cabecera{padding-top:28px;padding-bottom:18px}
+  .marca{color:var(--tenue);font-family:var(--titulo);font-size:15px;margin-bottom:6px}
+  .fila-titulo{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+  h1{font-size:clamp(28px,3.6vw,46px);max-width:22ch}
+  .resumen{color:var(--tinta-2);margin-top:10px}
+  .acciones{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .estado{color:var(--tenue);font-size:13px;text-align:right}
+  .boton{background:var(--tinta);color:var(--fondo);border:0;border-radius:6px;padding:10px 18px;font-weight:600}
+  .boton.suave{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
+
+  .aviso{background:var(--aviso);border:1px solid var(--aviso-linea);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+  .aviso ul{margin:4px 0 0;padding-left:18px}
+
+  .carga{background:var(--papel);border:2px dashed var(--linea);border-radius:12px;padding:56px 24px;text-align:center;margin:24px 0}
+  .carga p{max-width:62ch;margin:10px auto 18px;color:var(--tinta-2)}
+  body.arrastrando .carga{border-color:var(--apuesta)}
+
+  .filtros{position:sticky;top:0;z-index:5;background:var(--fondo);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:10px 0}
+  .filtros .ancho{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .filtros input[type=search],.filtros select{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:7px 10px;min-height:38px;min-width:0;max-width:100%}
+  .filtros input[type=search]{min-width:240px;flex:1 1 240px;max-width:360px}
+  .segmento{display:inline-flex;border:1px solid var(--linea);border-radius:6px;overflow:hidden;margin-left:auto;background:var(--papel)}
+  .segmento button{border:0;background:transparent;padding:7px 12px;min-height:36px}
+  .segmento button[aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
+  .coinciden{color:var(--tenue);font-size:13px}
+
+  section.bloque{padding:28px 0 8px}
+  section.bloque>h2{font-size:26px;margin-bottom:4px}
+  .nota{color:var(--tenue);margin:0 0 16px;max-width:90ch}
+
+  /* mapa de cuadrantes */
+  .mapa{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 34px;gap:12px}
+  .eje-y{grid-column:1;grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:var(--titulo);color:var(--tinta-2);border-right:2px solid var(--tinta);}
+  .eje-x{grid-column:2/4;grid-row:3;display:flex;align-items:flex-end;justify-content:center;font-family:var(--titulo);color:var(--tinta-2);border-top:2px solid var(--tinta)}
+  .cuadrante{border-radius:10px;padding:14px;min-width:0;border-top:5px solid var(--c);background:var(--t)}
+  .cuadrante[data-q=hacer]{--c:var(--hacer);--t:var(--hacer-t);grid-column:2;grid-row:1}
+  .cuadrante[data-q=apuesta]{--c:var(--apuesta);--t:var(--apuesta-t);grid-column:3;grid-row:1}
+  .cuadrante[data-q=rapida]{--c:var(--rapida);--t:var(--rapida-t);grid-column:2;grid-row:2}
+  .cuadrante[data-q=postergar]{--c:var(--postergar);--t:var(--postergar-t);grid-column:3;grid-row:2}
+  .cuadrante header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+  .cuadrante h3{font-size:24px}
+  .cuadrante .cifra{font-size:13px;color:var(--tinta-2)}
+  .cuadrante .regla{font-size:13px;color:var(--tinta-2);margin:0 0 12px}
+  .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+  .ficha{display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:10px 11px;min-width:0}
+  .ficha:hover{border-color:var(--c)}
+  .ficha .arriba{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tenue)}
+  .ficha .id{font-weight:700;color:var(--tinta-2)}
+  .sello{border:1px solid var(--tinta-2);color:var(--tinta);border-radius:99px;padding:0 7px;font-size:11px}
+  .ficha .nombre{font-family:var(--titulo);font-size:17px;line-height:1.15;font-weight:600}
+  .claves{display:flex;flex-wrap:wrap;gap:4px}
+  .claves span{background:var(--t,var(--fondo));border-radius:4px;padding:1px 7px;font-size:12px;color:var(--tinta)}
+  .ficha .texto{font-size:13px;color:var(--tinta-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .medida{margin-top:auto;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:12px;color:var(--tinta-2)}
+  .barra{height:5px;background:var(--rejilla);border-radius:3px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--c,var(--apuesta));border-radius:3px}
+  .medida b{color:var(--tinta);font-size:13px}
+  .vacio{color:var(--tenue);font-size:13px;margin:0}
+
+  /* plano */
+  .lienzo{position:relative;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:10px}
+  .lienzo svg{display:block;width:100%;overflow:visible}
+  .leyenda{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--tinta-2);margin:0 0 10px}
+  .leyenda span{display:inline-flex;align-items:center;gap:6px}
+  .leyenda i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .leyenda i.aro{background:transparent;border:2px solid var(--tinta)}
+  svg text{font-family:var(--texto);fill:var(--tenue);font-size:12px}
+  svg .zona-nombre{font-family:var(--titulo);font-size:15px;fill:var(--tinta-2)}
+  svg .id-punto{fill:var(--tinta-2);font-size:11px}
+  svg .rejilla{stroke:var(--rejilla);stroke-width:1}
+  svg .base{stroke:var(--linea);stroke-width:1.5}
+  svg .corte{stroke:var(--tinta-2);stroke-width:1.2;stroke-dasharray:5 4}
+  svg .punto{cursor:pointer}
+  svg .punto .marca-p{stroke:var(--papel);stroke-width:2}
+  svg .punto .aro{fill:none;stroke:var(--tinta);stroke-width:1.6}
+  svg .punto .toque{fill:transparent}
+  svg .punto:hover .marca-p,svg .punto:focus .marca-p{stroke:var(--tinta)}
+  svg .punto:focus{outline:none}
+  svg .fuera{opacity:.13}
+  .globo{position:absolute;pointer-events:none;background:var(--tinta);color:var(--fondo);border-radius:7px;padding:8px 11px;font-size:13px;max-width:280px;z-index:4}
+  .globo b{display:block;font-size:14px}
+  .globo div+div{margin-top:6px}
+
+  /* olas */
+  .olas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .ola{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px}
+  .ola h3{font-size:19px}
+  .ola .cifra{font-size:13px;color:var(--tenue);margin:3px 0 10px}
+  .linea-p{display:grid;grid-template-columns:10px 34px 1fr auto;gap:8px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--rejilla);padding:7px 0;font-size:13px}
+  .linea-p i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .linea-p .id{color:var(--tenue)}
+  .linea-p .h{color:var(--tenue);white-space:nowrap}
+  .linea-p:hover .n{text-decoration:underline}
+  details.mas{margin-top:12px}
+  details.mas summary{cursor:pointer;padding:6px 0}
+
+  /* ejes y familias explicados */
+  .explica{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:stretch}
+  .tarjeta{display:flex;flex-direction:column;gap:2px;background:var(--papel);border:1px solid var(--linea);border-top:5px solid var(--t,var(--tinta-2));border-radius:10px;padding:16px 18px 14px;min-width:0}
+  .tarjeta .cab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .tarjeta h3{font-size:21px}
+  .tarjeta .meta{font-size:12.5px;color:var(--tenue);white-space:nowrap}
+  .tarjeta .pregunta{margin:6px 0 2px;font-style:italic;color:var(--tinta)}
+  .tarjeta h4{font-family:var(--titulo);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tenue);margin:12px 0 3px}
+  .tarjeta p{margin:0;color:var(--tinta-2);font-size:14px}
+  .tarjeta .peso{height:6px;background:var(--rejilla);border-radius:3px;overflow:hidden;margin-top:8px}
+  .tarjeta .peso i{display:block;height:100%;background:var(--t,var(--tinta-2));border-radius:3px}
+  .tarjeta .pie{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--tinta-2)}
+  .tarjeta details{margin-top:12px;border-top:1px solid var(--rejilla);padding-top:8px}
+  .tarjeta summary{cursor:pointer;font-size:13px;color:var(--tinta-2)}
+  .contexto{background:var(--papel);border:1px solid var(--linea);border-left:5px solid var(--tinta-2);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14px;color:var(--tinta-2)}
+  .contexto b{color:var(--tinta)}
+  .contexto div+div{margin-top:8px}
+  .contexto .sub{margin-top:3px;font-size:13px}
+  #mapa{scroll-margin-top:120px}
+  .tabla{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:6px 10px 6px 0;border-top:1px solid var(--rejilla);vertical-align:top}
+  th{color:var(--tenue);font-weight:600}
+
+  /* pestañas */
+  .pestanas{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin-top:4px;overflow-x:auto}
+  .pestanas button{background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 16px;font-family:var(--titulo);font-size:17px;color:var(--tinta-2);white-space:nowrap}
+  .pestanas button:hover{color:var(--tinta)}
+  .pestanas button[aria-selected=true]{color:var(--tinta);border-bottom-color:var(--tinta)}
+
+  /* camino de dependencias */
+  .camino-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+  .camino-ventana{overflow-x:auto;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:6px 0}
+  .camino{position:relative;margin:0 auto}
+  .camino svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .c-titulo{position:absolute;top:6px;font-size:12px;line-height:1.3;color:var(--tenue)}
+  .c-titulo b{display:block;font-family:var(--titulo);font-size:15px;color:var(--tinta-2);font-weight:600}
+  .nodo{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:1px;text-align:left;background:var(--papel);border:1px solid var(--linea);border-left:5px solid var(--c,var(--postergar));border-radius:8px;padding:3px 9px 3px 8px;min-width:0;overflow:hidden;scroll-margin:150px 20px 130px;transition:opacity .12s}
+  .nodo:hover{background:var(--fondo)}
+  .nodo .n-arriba{display:flex;gap:6px;align-items:baseline;font-size:11px;color:var(--tenue);white-space:nowrap}
+  .nodo .n-arriba b{color:var(--tinta-2);font-size:12px}
+  .nodo .n-medida{margin-left:auto}
+  .nodo .n-nombre{font-size:12.5px;line-height:1.2;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nodo.suelto{position:relative;width:250px;height:46px}
+  .nodo.fuera{opacity:.3}
+  .nodo.apagado{opacity:.22}
+  .nodo.sel{box-shadow:0 0 0 3px var(--tinta);opacity:1}
+  .nodo.antes{box-shadow:0 0 0 2px var(--tinta);opacity:1}
+  .nodo.despues{outline:2px dashed var(--tinta);outline-offset:1px;opacity:1}
+  .vinculo{opacity:.5}
+  .vinculo .linea{fill:none;stroke:var(--tenue);stroke-width:1.3}
+  .vinculo .punta{fill:var(--tenue)}
+  .vinculo.redundante .linea{stroke-dasharray:3 4}
+  .vinculo.ciclo .linea{stroke:var(--rapida);stroke-dasharray:6 4}
+  .vinculo.ciclo .punta{fill:var(--rapida)}
+  .vinculo.fuera{opacity:.1}
+  .vinculo.apagado{opacity:.06}
+  .vinculo.ruta{opacity:1}
+  .vinculo.ruta .linea{stroke:var(--tinta);stroke-width:2.4}
+  .vinculo.ruta .punta{fill:var(--tinta)}
+  .camino-info{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px 16px;position:sticky;top:calc(var(--filtros-alto,0px) + 8px);max-height:calc(100vh - var(--filtros-alto,0px) - 24px);overflow:auto}
+  .camino-info h3{font-size:19px;margin-bottom:6px}
+  .camino-info h4{font-family:var(--titulo);font-size:14px;color:var(--tinta-2);margin:14px 0 6px;font-weight:600}
+  .camino-info p{margin:6px 0;font-size:14px;color:var(--tinta-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--fondo);border:1px solid var(--linea);border-radius:99px;padding:2px 10px 2px 8px;font-size:13px;text-align:left;overflow:hidden;white-space:nowrap}
+  .chip i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--postergar))}
+  .chip span{overflow:hidden;text-overflow:ellipsis}
+  .chip:hover{border-color:var(--tinta-2)}
+  .acciones-info{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .opcion{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--tinta-2);margin:0 0 10px;cursor:pointer}
+  .leyenda i.muestra{width:22px;height:12px;border-radius:3px;border:2px solid var(--tinta);background:transparent}
+  .leyenda i.muestra.punteada{border-style:dashed}
+  .leyenda i.muestra.gruesa{border-width:3px}
+  .sueltos{margin-top:18px}
+  .sueltos .lista{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* HH Recalculadas: línea en la ficha, tareas en el detalle y pestaña propia */
+  .medida .hh{grid-column:1/-1;border-top:1px solid var(--rejilla);padding-top:5px;font-size:12px;color:var(--tinta-2)}
+  .medida .hh b{color:var(--tinta);font-size:13px}
+  .cifras.hh strong{font-size:22px}
+  .detalle .tramo h4{font-family:var(--titulo);font-size:14px;font-weight:600;color:var(--tinta-2);margin:14px 0 2px}
+  .tareas{list-style:none;margin:0;padding:0}
+  .tareas li{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid var(--rejilla);font-size:13.5px}
+  .tareas .cod{color:var(--tenue);font-size:12px;padding-top:1px}
+  .tareas .tarea{color:var(--tinta)}
+  .tareas .tarea em{font-style:normal;font-size:11px;border:1px solid var(--tenue);color:var(--tenue);border-radius:99px;padding:0 7px;margin-left:6px;white-space:nowrap}
+  .tareas li.reserva .tarea{color:var(--tinta-2)}
+  .tareas .criterio{display:block;color:var(--tenue);font-size:12.5px;margin-top:2px}
+  .tareas .hhs{color:var(--tinta);font-weight:600;white-space:nowrap}
+  .hh-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 12px}
+  .hh-cifra{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;min-width:0}
+  .hh-cifra strong{display:block;font-family:var(--titulo);font-size:28px;font-weight:600;line-height:1.1;color:var(--tinta)}
+  .hh-cifra span{display:block;font-size:12.5px;color:var(--tenue);margin-top:3px}
+  .tabla-hh{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:4px 14px 8px}
+  .tabla-hh th,.tabla-hh td{padding:7px 12px 7px 0;white-space:nowrap}
+  .tabla-hh td.nom{white-space:normal;min-width:230px}
+  .tabla-hh .num{text-align:right;font-variant-numeric:tabular-nums}
+  .tabla-hh th.num{padding-right:14px}
+  .tabla-hh td.num{padding-right:14px}
+  .tabla-hh tr.total td{border-top:2px solid var(--tinta-2);font-weight:600;color:var(--tinta)}
+  .tabla-hh .barra{display:block;margin-top:3px;min-width:70px}
+  .tabla-hh .enlace{margin-right:0}
+  .tabla-hh .sub{font-size:12px;color:var(--tenue)}
+  .tabla-hh .alterna{background:none;border:1px solid var(--linea);border-radius:5px;width:26px;height:26px;padding:0;line-height:1;color:var(--tinta-2)}
+  .tabla-hh .alterna:hover{border-color:var(--tinta-2)}
+  .tabla-hh tr.fila-tareas>td{background:var(--fondo);padding:2px 16px 12px;white-space:normal;border-top:0}
+  .hh-herramientas{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--tinta-2)}
+  .hh-herramientas select{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:6px 10px;min-height:34px}
+  .hh-herramientas .boton{padding:6px 12px;font-weight:500}
+  .leer{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+  .leer div{background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:10px 14px;font-size:13.5px;color:var(--tinta-2)}
+  .leer b{display:block;color:var(--tinta);margin-bottom:2px}
+
+  footer.ancho{padding-top:28px;padding-bottom:40px;color:var(--tenue);font-size:13px}
+
+  dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(640px,100vw);background:var(--papel);color:var(--tinta);box-shadow:-12px 0 40px rgba(0,0,0,.2)}
+  dialog::backdrop{background:rgba(10,18,32,.45)}
+  .detalle{padding:22px 24px 40px;border-top:6px solid var(--c,var(--apuesta));min-height:100%}
+  .detalle .arriba{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--tinta-2)}
+  .detalle h2{font-size:28px;margin:14px 0 10px}
+  .cifras{display:flex;gap:26px;margin:16px 0;flex-wrap:wrap}
+  .cifras div{font-size:12px;color:var(--tenue)}
+  .cifras strong{display:block;font-size:26px;color:var(--tinta);font-weight:600}
+  .detalle dl{margin:0}
+  .detalle dt{font-size:12px;color:var(--tenue);margin-top:14px}
+  .detalle dd{margin:2px 0 0}
+  .detalle .lead{font-size:16px;color:var(--tinta);margin:0}
+  .nar{margin:18px 0 0;padding-left:14px;border-left:4px solid var(--linea)}
+  .nar h3{font-family:var(--titulo);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tenue);margin:0 0 4px}
+  .nar p{margin:0}
+  .nar ul{margin:2px 0 6px;padding-left:18px}
+  .nar li+li{margin-top:2px}
+  .nar.que{border-left-color:var(--tinta-2)}
+  .nar.problema{border-left-color:var(--rapida)}
+  .nar.para{border-left-color:var(--apuesta)}
+  .nar.ganamos{border-left-color:var(--hacer)}
+  .nar.kpi{border-left-color:var(--tinta)}
+  .nar.kpi p{margin-top:6px;color:var(--tinta-2)}
+  .falta-detalle{margin:16px 0 0;padding:10px 12px;border:1px dashed var(--linea);border-radius:8px;color:var(--tenue);font-size:13px}
+  .detalle h3.sec{font-family:var(--titulo);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tenue);margin:22px 0 6px}
+  .fila-eje{margin:0 0 10px}
+  .fila-eje .nom{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+  .fila-eje .nom em{font-style:normal;font-size:11px;border:1px solid var(--t);color:var(--tinta);border-radius:99px;padding:0 7px}
+  .fila-eje .pt{display:flex;gap:10px;align-items:center;margin-top:3px;font-size:13px;color:var(--tinta-2)}
+  .fila-eje .escala{flex:0 0 150px;height:8px;background:var(--rejilla);border-radius:4px;overflow:hidden}
+  .fila-eje .escala i{display:block;height:100%;background:var(--t);border-radius:4px}
+  .fila-eje b{color:var(--tinta)}
+  .leyenda-eje{font-size:12px;color:var(--tenue);margin:2px 0 0}
+  .detalle .sub{font-size:13px;color:var(--tenue)}
+  .ficha .arriba span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .enlace{background:none;border:0;padding:0;text-decoration:underline;margin-right:10px;text-align:left}
+  .cargando{opacity:.55}
+
+  @media (max-width:900px){
+    .mapa{display:flex;flex-direction:column}
+    .eje-x,.eje-y{display:none}
+    .segmento{margin-left:0}
+    .filtros{position:static}
+  }
+  @media (max-width:1100px){
+    .camino-cuerpo{grid-template-columns:minmax(0,1fr)}
+    .camino-info{position:static;order:-1;max-height:none}
+    .camino-info.activo{position:sticky;order:2;top:auto;bottom:0;max-height:42vh;z-index:4;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  }
+  @media (max-width:560px){
+    .ancho{padding:0 14px}
+    .estado{text-align:left}
+  }
+</style>
+</head>
+<body>
+<header class="cabecera ancho">
+  <div class="marca">Tu Pensión Inteligente · portafolio de proyectos tecnológicos</div>
+  <div class="fila-titulo">
+    <div>
+      <h1>Qué podemos construir y por dónde partir</h1>
+      <div class="resumen" id="resumen">Cargando…</div>
+    </div>
+    <div class="acciones">
+      <div class="estado" id="estado"></div>
+      <button class="boton" id="actualizar" hidden>Actualizar</button>
+    </div>
+  </div>
+</header>
+
+<div class="ancho">
+  <div class="aviso" id="aviso" role="alert" hidden></div>
+  <div class="carga" id="carga" hidden>
+    <h2>Elige el Excel del portafolio</h2>
+    <p>Arrastra aquí <b>TPI_portafolio_proyectos_tecnologicos.xlsx</b> o elígelo desde tu computador.
+       Para actualizar con un clic, abre la landing con «Abrir landing TPI.bat».</p>
+    <button class="boton" id="elegir">Elegir Excel</button>
+  </div>
+  <input type="file" id="archivo" accept=".xlsx" hidden>
+</div>
+
+<main id="contenido" hidden>
+  <div class="ancho">
+    <div class="pestanas" role="tablist" aria-label="Vistas del portafolio">
+      <button type="button" role="tab" id="tab-mapa" aria-controls="vista-mapa" aria-selected="true">Cuadrantes y plano</button>
+      <button type="button" role="tab" id="tab-camino" aria-controls="vista-camino" aria-selected="false" tabindex="-1">Camino de dependencias</button>
+      <button type="button" role="tab" id="tab-hh" aria-controls="vista-hh" aria-selected="false" tabindex="-1" hidden>HH Recalculadas</button>
+    </div>
+  </div>
+  <div class="filtros" id="filtros">
+    <div class="ancho">
+      <input type="search" id="buscar" placeholder="Buscar proyecto, palabra clave o KPI" aria-label="Buscar proyecto">
+      <select id="f-familia" aria-label="Filtrar por familia"></select>
+      <select id="f-eje" aria-label="Filtrar por eje principal del proyecto"></select>
+      <select id="f-ola" aria-label="Filtrar por ola"></select>
+      <select id="f-origen" aria-label="Filtrar por origen: explícito, derivado o solicitado"></select>
+      <select id="f-visible" aria-label="Filtrar por la columna Visible del Excel" title="Columna «Visible» del Excel: elige qué proyectos mostrar" hidden></select>
+      <button class="boton suave" id="limpiar" hidden>Limpiar filtros</button>
+      <span class="coinciden" id="coinciden"></span>
+      <div class="segmento" role="group" aria-label="Qué mostrar en las fichas">
+        <button id="ver-claves" aria-pressed="true">Palabras clave</button>
+        <button id="ver-resumen" aria-pressed="false">Resumen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ancho"><div class="contexto" id="contexto" hidden aria-live="polite"></div></div>
+
+  <div class="ancho" id="vista-mapa" role="tabpanel" aria-labelledby="tab-mapa">
+    <section class="bloque">
+      <h2>Mapa de cuadrantes</h2>
+      <p class="nota">Arriba están los de mayor valor; a la izquierda, los de menor esfuerzo. Dentro de cada cuadrante van de mayor a menor valor. Pulsa una ficha para ver el detalle. Origen: «explícito» es lo que los documentos nombran; «derivado» es lo que deduje de una acción o necesidad que describen; «solicitado» es lo que pidió el equipo y no figura en los documentos.</p>
+      <div class="mapa" id="mapa"></div>
+      <div id="sin-clasificar"></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Plano XY</h2>
+      <p class="nota" id="nota-plano"></p>
+      <div class="leyenda" id="leyenda"></div>
+      <div class="lienzo" id="lienzo"></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Por dónde partir</h2>
+      <p class="nota" id="nota-olas-mapa">Agrupado según la columna «Ola sugerida» de la hoja Proyectos.</p>
+      <div class="olas" id="olas"></div>
+      <div id="olas-resto"></div>
+    </section>
+
+    <section class="bloque" id="sec-ejes">
+      <h2 id="ejes-titulo">Los ejes: para qué sirve cada proyecto</h2>
+      <p class="nota">Cada proyecto se puntúa de 0 a 3 en cada eje (0 = no aporta, 1 = indirecto, 2 = relevante, 3 = directo). El % de valor es el promedio de esos puntajes según el peso de cada eje. «Eje principal» es aquel donde el proyecto tiene su mayor puntaje.</p>
+      <div class="explica" id="ejes"></div>
+    </section>
+
+    <section class="bloque" id="sec-familias">
+      <h2 id="familias-titulo">Las familias: qué tipo de trabajo es</h2>
+      <p class="nota">Los ejes dicen para qué sirve un proyecto; las familias dicen qué tipo de trabajo es. Cada proyecto pertenece a una sola familia.</p>
+      <div class="explica" id="familias"></div>
+    </section>
+  </div>
+
+  <div class="ancho" id="vista-camino" role="tabpanel" aria-labelledby="tab-camino" hidden>
+    <section class="bloque">
+      <h2>Camino de dependencias</h2>
+      <p class="nota" id="camino-nota"></p>
+      <div class="aviso" id="camino-avisos" hidden></div>
+      <div class="leyenda" id="camino-leyenda"></div>
+      <label class="opcion"><input type="checkbox" id="ver-redundantes"><span id="ver-redundantes-texto"></span></label>
+      <div class="camino-cuerpo">
+        <div class="camino-ventana" id="camino-ventana"><div class="camino" id="camino" role="group" aria-label="Camino de dependencias entre proyectos"></div></div>
+        <aside class="camino-info" id="camino-info" aria-live="polite"></aside>
+      </div>
+      <div class="sueltos" id="camino-sueltos"></div>
+    </section>
+  </div>
+
+  <div class="ancho" id="vista-hh" role="tabpanel" aria-labelledby="tab-hh" hidden>
+    <section class="bloque">
+      <h2>HH Recalculadas: el esfuerzo de cada proyecto</h2>
+      <p class="nota" id="hh-nota"></p>
+      <div class="hh-cifras" id="hh-cifras"></div>
+      <div class="contexto" id="hh-capacidad" hidden></div>
+    </section>
+    <section class="bloque" id="hh-sec-olas">
+      <h2>Por ola</h2>
+      <p class="nota" id="nota-olas-hh">Suma de los proyectos que estás mirando, agrupados según la columna «Ola sugerida». Los meses dividen las HH por la capacidad mensual: son una referencia, no un calendario.</p>
+      <div class="tabla tabla-hh" id="hh-olas"></div>
+    </section>
+    <section class="bloque" id="hh-sec-proyectos">
+      <h2>Proyecto por proyecto</h2>
+      <p class="nota">Pulsa la flecha para ver las tareas de cada proyecto, con sus HH y su criterio de aceptación; pulsa el nombre para abrir la ficha completa.</p>
+      <div class="hh-herramientas">
+        <label>Ordenar por
+          <select id="hh-orden" aria-label="Ordenar la tabla de HH">
+            <option value="ola">Ola</option>
+            <option value="id">ID</option>
+            <option value="hh">HH totales (de mayor a menor)</option>
+          </select>
+        </label>
+        <button class="boton suave" id="hh-abrir-todas" type="button">Ver todas las tareas</button>
+        <button class="boton suave" id="hh-cerrar-todas" type="button">Ocultar las tareas</button>
+      </div>
+      <div class="tabla tabla-hh" id="hh-tabla"></div>
+    </section>
+    <section class="bloque" id="hh-sec-leer">
+      <h2>Cómo leer estas cifras</h2>
+      <p class="nota">Son los criterios con que se hizo la estimación.</p>
+      <div class="leer" id="hh-leer"></div>
+    </section>
+  </div>
+
+  <footer class="ancho">
+    <span id="pie-excel">Todo lo que ves sale del Excel. Para cambiarlo: edítalo, guarda y pulsa «Actualizar».</span>
+    Los pesos y puntajes son estimaciones para discutir, no una cotización. Las HH Recalculadas son estimaciones preliminares por tarea, sin costos externos.
+  </footer>
+</main>
+
+<dialog id="detalle" aria-label="Detalle del proyecto"></dialog>
+
+<script>
+"use strict";
+
+/* Versión web de solo lectura: publicar.py reemplaza esta línea por los datos de los proyectos visibles.
+   Con null (lo normal en este computador) la landing lee el Excel como siempre. */
+const DATOS_WEB = {"publicado":"2026-12-07T16:20:33Z","hojas":{"Proyectos":[["ID","Proyecto","Palabras clave","Familia","Qué busca lograr","KPI al que pega",null,"HH Recalculadas","% de valor",null,"Cuadrante","Obligatorio / habilitador","Depende de","Ola sugerida","Plazo según los documentos","Origen","Fuente (documento y página)","Cuadrante en el doc. de Innovación",null,null,null],["P02","Copiloto de seguimiento por WhatsApp con IA","WhatsApp · IA de seguimiento · Asistencia a reunión","Atraer y convertir clientes","Confirma, recuerda y reagenda la videollamada, pide documentos, sigue hasta el SCOMP y avisa al runner si el cliente duda.","Asistencia a videollamada; conversión web; días a firma",null,30,0.5173333333333334,null,"Apuestas estratégicas","—","P38","Ola 1","H1: piloto dic 2026, decisión ene 2027","Explícito","Marketing y ventas p.8; Innovación p.1, p.5, p.8","Hacer ya",null,null,null],["P03","Radiografía previsional en 48 h","Lectura de cartola · IA documental · Informe en 48 h","Atraer y convertir clientes","La IA lee cartola y certificado de saldo, calcula PGU y beneficios y entrega un informe antes de la primera reunión.","Conversión reunión → oferta aceptada; NPS",null,28,0.5013333333333333,null,"Apuestas estratégicas","—",null,"Ola 2","H1: 20 radiografías en dic 2026","Explícito","Innovación p.1, p.5, p.8","Hacer ya",null,null,null],["P06","Puente simulador → WhatsApp con pre-entrevista","WhatsApp · Precalificación · Simulador","Atraer y convertir clientes","Del simulador pasa a WhatsApp con código de referencia; educa, precalifica y recoge contexto. Nunca asesora.","Conversión web (14% ene, 16% dic 2027); 60 leads calificados al mes",null,14,0.48,null,"Hacer ya","—","P38","Ola 1","Ene 2027 (piloto)","Explícito","TPI 2030 p.12; Marketing y ventas p.7, p.9; Innovación p.4","No aparece",null,null,null],["P09","Alertas de respuesta y cadencia por runner","Tiempo de respuesta · Alertas · Cadencia de 5 contactos","Atraer y convertir clientes","Mide el tiempo hasta el primer contacto y la cadencia de cinco contactos; avisa cuando un lead se enfría.","Respuesta \u003c 2 h (jun 2027) y \u003c 1 h (dic 2027)",null,14,0.41,null,"Hacer ya","—","P14, P38","Ola 1","Ene 2027","Derivado","TPI 2030 p.12; Marketing y ventas p.8-9, p.12","No aparece",null,null,null],["P14","Orden de datos en CIERRES TPI y planilla CASOS","CIERRES TPI · RUT como clave · Validaciones","Cimientos: datos, plataforma y operación","RUT como clave, columnas obligatorias (canal, referido por, tipo de pensión, región, runner, estado) y validaciones.","Indicadores calculables sin vacíos (canal, tipo de pensión, región)",null,12,0.34933333333333333,null,"Hacer ya","Habilitador","—","Ola 0","Nov 2026-ene 2027","Derivado","TPI 2030 p.12; Marketing y ventas p.9","No aparece",null,null,null],["P17","Contenido para ser citado por la IA y SEO","Guías · Búsqueda con IA · SEO","Atraer y convertir clientes","Guías y preguntas frecuentes estructuradas (una al mes) para que buscadores e IA citen a TPI; cada guía lleva al simulador.","Leads calificados al mes; tráfico orgánico al simulador (propuesto)",null,12,0.33599999999999997,null,"Hacer ya","—",null,"Ola 3","H1 (0-3 meses)","Explícito","Marketing y ventas p.6; Innovación p.4, p.6","Hacer ya",null,null,null],["P18","Calculadora y simulador ampliados","Pensión anticipada · Invalidez · En pareja","Atraer y convertir clientes","Escenarios de pensión anticipada, invalidez, pareja y sobrevivencia y cambio de modalidad.","Conversión web; comisión promedio por cierre",null,46,0.33799999999999997,null,"Apuestas estratégicas","—","—","Más adelante","2027","Derivado","TPI 2030 p.4; Marketing y ventas p.5, p.9; Innovación p.4","No aparece",null,null,null],["P19","Analítica de conversaciones de venta","Transcripción · Objeciones · Coaching","Atraer y convertir clientes","Transcribe videollamadas con consentimiento, detecta objeciones y causas de caída y sugiere mejoras por coordinador.","Conversión reunión → oferta aceptada",null,26,0.3373333333333333,null,"Apuestas estratégicas","—",null,"Ola 3","H1: 30 grabaciones en dic 2026","Explícito","Innovación p.1, p.6, p.8","Apuestas estratégicas",null,null,null],["P22","Medición de Google Ads y conversiones offline","Google Ads · Conversión offline · Costo por cierre","Atraer y convertir clientes","Deja como conversión solo el formulario o simulador completado y carga cada mes los cierres con su comisión en UF.","Costo por cierre web ≤ $250.000; leads de Google Ads medidos",null,19,0.306,null,"Hacer ya","Habilitador","P14","Ola 0","Esta semana / dic 2026","Explícito","Marketing y ventas p.7-9","No aparece",null,null,null],["P24","Asistente normativo y revisor de mensajes","Normativa · Base documental · Revisor de mensajes","Cimientos: datos, plataforma y operación","Responde al equipo sobre D.L. 3.500, Ley 21.735 y normas SP y revisa piezas antes de enviarlas.","Cero sanciones; piezas que pasan los cinco filtros",null,26,0.27133333333333337,null,"Postergar o vigilar","—","—","Más adelante","H1 (0-3 meses)","Explícito","Marketing y ventas p.13; Innovación p.6, p.9","Mejoras rápidas",null,null,null],["P26","Lead scoring con CIERRES TPI","Modelo predictivo · Priorizar leads · CIERRES TPI","Atraer y convertir clientes","Predice qué leads tienen más probabilidad de cerrar y ordena la cola de los runners.","Conversión web; cierres por runner (propuesto)",null,26,0.26733333333333337,null,"Postergar o vigilar","—","P14","Más adelante","H2 (3-12 meses)","Explícito","Innovación p.6","Postergar o vigilar",null,null,null],["P37","Pasar a producción los datos reales de TPI","Datos reales · Migración · Conciliación","Cimientos: datos, plataforma y operación","Carga en producción los datos reales de TPI (CIERRES TPI, planilla CASOS, leads y consentimientos) con el RUT como clave, validaciones, conciliación contra las planillas, respaldo y plan de reversa. Los datos de prueba quedan fuera.","Cierres y leads migrados y conciliados: 100%; indicadores calculables sin vacíos; cierres INFO con licitud demostrada (100%)",null,22,0.41933333333333334,null,"Hacer ya","Habilitador","P38, P14","Ola 0","Sin fecha en los documentos; pedido el 6 dic 2026","Explícito","Pedido directo del equipo (6 dic 2026); no figura en los tres documentos","No aparece",null,null,null],["P38","Replicar el ambiente de desarrollo a producción","Producción · Réplica del desarrollo · Despliegue","Cimientos: datos, plataforma y operación","Replica en producción lo que hoy existe en desarrollo: alojamiento, base de datos, accesos y claves por rol, respaldos, monitoreo y despliegue repetible, separado del ambiente de desarrollo y de pruebas.","Ambiente de producción activo y separado del de desarrollo; respaldo restaurado con éxito en una prueba; despliegues repetibles sin pasos manuales",null,22,0.3193333333333333,null,"Hacer ya","Habilitador","—","Ola 0","Sin fecha en los documentos; pedido el 6 dic 2026","Explícito","Pedido directo del equipo (6 dic 2026); no figura en los tres documentos","No aparece",null,null,null]],"Matriz de impacto":[["ID","Proyecto","E1\nConfianza y cumplimiento","E2\nCrecimiento comercial","E3\nSolidez y nuevos ingresos","% de valor"],["P02","Copiloto de seguimiento por WhatsApp con IA",0.7,2.1,1.3,0.5173333333333334],["P03","Radiografía previsional en 48 h",0.7,2.1,1,0.5013333333333333],["P06","Puente simulador → WhatsApp con pre-entrevista",0.7,2.1,0.6,0.48],["P09","Alertas de respuesta y cadencia por runner",0,2.1,0.6,0.41],["P14","Orden de datos en CIERRES TPI y planilla CASOS",1,1,1.3,0.34933333333333333],["P17","Contenido para ser citado por la IA y SEO",0.3,1.7,0,0.33599999999999997],["P18","Calculadora y simulador ampliados",0,1.7,0.6,0.33799999999999997],["P19","Analítica de conversaciones de venta",0.7,1.1,1.3,0.3373333333333333],["P22","Medición de Google Ads y conversiones offline",0,1.7,0,0.306],["P24","Asistente normativo y revisor de mensajes",1.3,0.4,1.3,0.27133333333333337],["P26","Lead scoring con CIERRES TPI",0,1.1,1.3,0.26733333333333337],["P37","Pasar a producción los datos reales de TPI",1.7,1,1.3,0.41933333333333334],["P38","Replicar el ambiente de desarrollo a producción",0.7,1,1.3,0.3193333333333333]],"Detalle de proyectos":[["ID","Proyecto","De qué se trata","Problema que resuelve","Para qué lo hacemos","Qué ganamos","Cómo pega al KPI"],["P02","Copiloto de seguimiento por WhatsApp con IA","Asistente por WhatsApp (API de WhatsApp Business con guiones aprobados) que confirma, recuerda y reagenda la videollamada, pide documentos, acompaña hasta el ingreso de la solicitud en SCOMP y avisa al runner si el cliente duda. Hace solo logística: no recomienda modalidad ni compañía.","Hay clientes que agendan y no llegan a la videollamada, y entre la agenda y la reunión no existe un seguimiento automático. Es una de las dos fugas conocidas del canal web.","Recuperar clientes que hoy se pierden antes de la reunión sin cargar de trabajo a los runners.","Más videollamadas realizadas, menos casos perdidos por olvido o por falta de documentos, y runners dedicados a conversar con quien sí quiere avanzar.","Asistencia a videollamada (reuniones realizadas sobre agendadas), conversión web (techo de 12%) y días de primer contacto a firma. El piloto compara un runner con copiloto contra otro sin él."],["P03","Radiografía previsional en 48 h","La IA lee la cartola y el certificado de saldo del cliente, calcula PGU, beneficio por años cotizados y compensación para mujeres, y arma un informe que llega antes de la primera reunión. Se conecta a la calculadora actual y necesita consentimiento para leer los documentos.","Muchos clientes no saben cuánto les corresponde en beneficios del Estado y llegan a la reunión sin números propios; ahí se cae la conversación entre la primera reunión y la aceptación de la oferta.","Que la reunión parta con datos del propio cliente y no con explicaciones generales, y marcar la diferencia frente a las AFP y a las herramientas de IA.","Reuniones más concretas, más confianza y un servicio visible que además sirve de base para el rescate previsional y la revisión anual.","Conversión reunión → oferta aceptada y NPS post-firma: el cliente entiende su caso desde la primera reunión."],["P06","Puente simulador → WhatsApp con pre-entrevista","Al terminar el simulador, la persona pasa a WhatsApp con un código de referencia; un flujo educa, precalifica y recoge contexto antes de la reunión humana. Nunca asesora ni recomienda.","El simulador entrega un resultado y el visitante se va: TPI no sabe quién era ni qué necesita, así que pierde leads que ya mostraron interés.","Convertir más visitas del simulador en conversaciones calificadas y con consentimiento: demanda propia que reemplaza a las bases compradas.","Más leads calificados con origen y consentimiento registrados y runners que llegan a la reunión con contexto.","Conversión web (14% en enero y 16% en diciembre de 2027) y 60 leads calificados al mes a fines de 2027."],["P09","Alertas de respuesta y cadencia por runner","Mide el tiempo hasta el primer contacto con cada lead nuevo y la cadencia obligatoria de cinco contactos por runner, y avisa cuando un lead se enfría o no se atendió a tiempo.","Hoy no se mide cuánto tarda el equipo en responder ni si se cumple la cadencia de cinco contactos: los leads se enfrían sin que nadie lo vea.","Responder rápido, condición para convertir más leads del canal web.","Leads atendidos a tiempo y gestión por runner basada en datos, con un tablero para corregir desvíos en la sesión mensual.","Respuesta al lead nuevo en menos de 2 horas (jun 2027) y menos de 1 hora (dic 2027)."],["P14","Orden de datos en CIERRES TPI y planilla CASOS","Usar el RUT como clave y volver obligatorias las columnas canal, referido por, tipo de pensión, región, runner y estado, con validaciones, en CIERRES TPI y en la planilla CASOS.","Hay columnas vacías (la de tipo de pensión, por ejemplo) y no hay clave única, así que no se pueden calcular indicadores por canal o por tipo de pensión; ni siquiera se sabe cuánto pesa invalidez en TPI.","Que los indicadores del plan se calculen sin vacíos y que el resto de los proyectos parta de datos confiables.","Datos confiables para decidir, tablero mensual posible y menos trabajo de limpieza en cada análisis.","Indicadores calculables sin vacíos (canal, tipo de pensión, región): sin este orden, ningún otro KPI se puede medir bien."],["P17","Contenido para ser citado por la IA y SEO","Una guía al mes (modalidades, SCOMP paso a paso, remate, pensión de sobrevivencia) escrita y estructurada para que buscadores e IA citen a TPI; cada guía termina en el simulador.","Cada vez más personas parten su planificación con IA y buscadores sin clic, y TPI no aparece como fuente.","Generar demanda propia con consentimiento y bajo costo.","Tráfico orgánico calificado hacia el simulador, menos dependencia de anuncios pagados y autoridad como «la fuente que la IA cita».","Leads calificados al mes y tráfico orgánico al simulador (la relación con el KPI es propuesta)."],["P18","Calculadora y simulador ampliados","Agregar escenarios de pensión anticipada, invalidez, pareja y sobrevivencia, y de cambio de modalidad.","La calculadora actual no cubre estos casos. Invalidez pesa 26% del mercado y sus pólizas son 18% más altas, pero TPI ni siquiera mide cuánto vende; los cesantes que adelantan la pensión llegan con saldos menores y lagunas.","Atender segmentos que hoy no se captan y atraer saldos más altos.","Más segmentos atendidos, mejores leads y un simulador más completo que el de la competencia.","Conversión web y comisión promedio por cierre (de 36 UF a 40 UF)."],["P19","Analítica de conversaciones de venta","Con consentimiento, transcribe las videollamadas con IA, detecta objeciones y causas de caída y sugiere mejoras por coordinador. El piloto parte con 30 grabaciones.","Nadie sabe por qué se cae cada cierre: se pierden ofertas entre la primera reunión y la aceptación sin conocer la razón.","Entrenar a runners y coordinadores con evidencia real y no con intuición.","Un banco de objeciones basado en llamadas reales, mejor entrenamiento y más cierres por reunión.","Conversión reunión → oferta aceptada."],["P22","Medición de Google Ads y conversiones offline","Dejar como única conversión primaria el formulario o el simulador completado, y cargar cada mes los cierres con su comisión en UF como conversión sin conexión.","Google cuenta 52.570 conversiones sobre 57.374 clics (88%), cuando en 2026 hubo 20 cierres web. La campaña aprende de una señal equivocada y busca más de lo que sea que esa señal mida, no personas que se van a pensionar.","Que la campaña busque clientes que cierran y con saldo alto, y decidir el gasto con datos.","Mejor costo por cierre y una regla de gasto clara: escalar bajo $300.000 por cierre y recortar sobre $375.000.","Costo de Google Ads por cierre web de $250.000 o menos (hoy $240.000, con conversión mal medida) y leads de Google Ads medidos cada mes."],["P24","Asistente normativo y revisor de mensajes","IA con base documental propia que responde al equipo sobre el D.L. 3.500, la Ley 21.735 y las normas de la SP, y revisa piezas y mensajes antes de enviarlos.","Runners y coordinadores consultan las normas a mano, y cada pieza debe pasar cinco filtros de cumplimiento. Un mensaje con una promesa de monto o de urgencia puede terminar en sanción.","Reducir errores de cumplimiento sin depender de una revisión legal para cada duda.","Menos riesgo en publicidad y mensajes y respuestas rápidas a dudas rutinarias.","Cero sanciones y piezas que pasan los cinco filtros de cumplimiento."],["P26","Lead scoring con CIERRES TPI","Modelo predictivo simple sobre el historial de CIERRES TPI que estima qué leads tienen más probabilidad de cerrar y ordena la cola de los runners.","Todos los leads se atienden igual y el tiempo de los runners se gasta también en los que no cierran. Hace falta suficiente historial de casos para que el modelo sea confiable.","Priorizar el esfuerzo en los leads con más probabilidad de cierre.","Más cierres por runner con el mismo equipo, una vez que haya datos suficientes.","Conversión web y cierres por runner (la relación con el KPI es propuesta)."],["P37","Pasar a producción los datos reales de TPI","Llevar los datos reales de TPI (cierres, leads, consentimientos y las planillas CIERRES TPI y CASOS) al ambiente de producción: migrarlos, conciliarlos con los reportes actuales y poner la operación diaria a trabajar sobre ellos. Lo pidió el equipo; el alcance exacto está por definir.","Mientras los datos reales no estén en producción, las herramientas nuevas no pueden operar sobre ellos y la información sigue repartida en planillas.","Que cada herramienta digital trabaje con los datos verdaderos del negocio, con su licitud demostrable.","Operación sobre datos reales, conciliados y protegidos, y la posibilidad de medir los indicadores sin vacíos.","Cierres y leads migrados y conciliados al 100%, indicadores calculables sin vacíos y cierres INFO con licitud demostrada."],["P38","Replicar el ambiente de desarrollo a producción","Crear un ambiente de producción igual al de desarrollo y separado de él: mismas aplicaciones y configuración, accesos por rol y respaldos, con despliegues repetibles sin pasos manuales. Lo pidió el equipo; el alcance exacto está por definir.","Sin un ambiente de producción separado, probar un cambio puede afectar la operación real y no hay una forma segura de publicar.","Tener un lugar estable donde operar y publicar los proyectos digitales, requisito para pasar los datos reales a producción.","Publicaciones seguras y repetibles, un respaldo probado y menos riesgo de caídas.","Ambiente de producción activo y separado del de desarrollo; un respaldo restaurado con éxito en una prueba; despliegues repetibles sin pasos manuales."]],"HH Recalculadas":[["ID",null,"HH trabajo","HH reserva","HH total","HH tramo 1","HH tramo 2","HH recurrentes por mes",null,"Condición","Primer entregable (tramo 1)","Versión inicial incluida en las HH","Condiciones y exclusiones","Dependencias y reutilización",null,null],["P02",null,26,4,30,16,14,2,null,"Ver alcance y condiciones","Piloto WhatsApp de confirmación y recordatorio","API oficial, estados conversacionales, documentos pendientes, reagenda y escalamiento humano.","Cuenta y plantillas aprobadas por proveedor. Un número y un calendario. IA solo logística. Esperas de aprobación y tarifas externas aparte.","P08 y agenda existente. Construye conector WhatsApp compartido.",null,null],["P03",null,24,4,28,16,12,2,null,"Ver alcance y condiciones","Lectura de documentos e informe para revisión humana","Cartola y certificado de saldo, extracción estructurada, calculadora existente e informe revisado.","Una familia inicial de documentos. Fórmulas y criterios provistos por asesora. OCR propone datos; no calcula beneficios libremente con el LLM.","P08, calculadora existente y P38. Nuevos motores de P18 aparte.",null,null],["P06",null,12,2,14,14,0,1,null,"Ver alcance y condiciones","Simulador conectado a WhatsApp con referencia","Captura consentida, identificador, preentrevista guiada, resumen y derivación a runner.","Reutiliza API/webhook de P02. Sin construir nuevamente transporte WhatsApp. Sin asesoría automática.","P02, P08 y simulador existente.",null,null],["P09",null,12,2,14,14,0,1,null,"Ver alcance y condiciones","Alertas de primer contacto y cadencia","Registro de contactos, umbrales configurables, avisos por runner y tablero operativo.","Se reutilizan asignación y dashboard actuales. Contactos se registran por evento o manualmente. No se presume lectura del WhatsApp personal.","CRM existente. P02 aporta eventos automáticos cuando esté activo.",null,null],["P14",null,10,2,12,12,0,1,null,"Ver alcance y condiciones","Planillas normalizadas con validaciones","Normalizar RUT, catálogos, campos obligatorios, detección de duplicados e informe de excepciones.","Dos planillas y hasta 10.000 filas. RUT identifica persona, no necesariamente caso único. Casos se distinguen por ID. Corrección manual de excepciones es de TPI.","Sin dependencias técnicas nuevas.",null,null],["P17",null,10,2,12,12,0,4,null,"Ver alcance y condiciones","Primera guía publicada y plantilla editorial","Estructura reutilizable, una guía inicial, metadatos, datos estructurados apropiados y vínculo al simulador.","Revisión previsional y editorial de TPI. No se garantiza ranking ni que una IA cite el sitio. Incluye una guía inicial, las siguientes son operación recurrente.","P04. Contenido aprobado por asesora.",null,null],["P18",null,40,6,46,17,29,2,null,"Ver alcance y condiciones","Primer escenario adicional validado","Cinco escenarios: anticipada, invalidez, pareja, sobrevivencia y cambio de modalidad. Se implementan por separado sobre calculadora actual.","Asesora entrega especificaciones y casos de prueba de cada escenario. Sin esas reglas se estima solo levantamiento. No incluye cálculo actuarial propio no especificado.","Calculadora existente. Revisión experta antes de publicar cada escenario.",null,null],["P19",null,22,4,26,17,9,2,null,"Ver alcance y condiciones","Piloto de analítica sobre 30 grabaciones","Carga consentida de grabaciones, transcripción, extracción de objeciones, evidencia temporal y tablero agregado.","TPI entrega 30 grabaciones autorizadas. Se usa carga de archivos, no bot que entra a reuniones. Costos de transcripción y revisión experta aparte.","P08 y almacenamiento protegido.",null,null],["P22",null,16,3,19,12,7,2,null,"Ver alcance y condiciones","Medición primaria corregida y primera carga offline","Revisar etiquetas, conversión primaria, captura de identificadores y carga manual validada de cierres/valor.","Acceso a Ads, GA4 y GTM. Identificadores y consentimiento disponibles. Primera etapa valida CSV, luego automatiza. No garantiza mejora de campañas.","P08 y P14. CRM conserva identificadores de atribución.",null,null],["P24",null,22,4,26,16,10,2,null,"Ver alcance y condiciones","RAG normativo interno con citas y revisión humana","Base curada inicial, buscador con citas, revisión de mensajes y evaluación sobre preguntas del equipo.","TPI suministra hasta 30 documentos y versiones vigentes. Sin dictamen automático ni actualización jurídica ilimitada. Corrección documental continua fuera de implementación.","Documentos aprobados y control de acceso existente.",null,null],["P26",null,22,4,26,13,13,2,null,"Ver alcance y condiciones","Ranking explicable por reglas y validación de datos","Primera entrega por reglas. Luego modelo simple si historial y etiquetas permiten evaluación sin fuga de datos.","Datos con positivos y negativos, fechas y variables disponibles al captar lead. Si no hay muestra útil, se conserva ranking por reglas y no se promete modelo predictivo.","P14 y CRM. P15 para seguimiento.",null,null],["P37",null,19,3,22,12,10,1,null,"Ver alcance y condiciones","Datos reales conciliados y operación inicial","Inventario, copia protegida, normalización, migración, conciliación, corte y acompañamiento inicial.","Hasta dos planillas y 10.000 filas, un corte. P14 corrige estructura antes. TPI resuelve excepciones, licitud y datos faltantes. Sin digitalizar archivos históricos no tabulares.","P38, P14 y P08.",null,null],["P38",null,20,2,22,22,0,1,null,"Ver alcance y condiciones","Producción separada, respaldo restaurado y despliegue probado","Replica aplicación existente, RDS separada, credenciales, HTTPS, despliegue reutilizado, monitoreo y entrega.","Pipeline actual operativo, roles ya construidos y permisos disponibles. Sin QA nuevo, Multi-AZ, cuentas separadas, IaC integral ni migración real P37. Se revisa tras primeras 2 HH.","Desarrollo actual y accesos AWS/DNS/repositorio.",null,null]],"Tareas HH":[["ID","Código tarea","Tramo","Tipo","Tarea","HH","Criterio de aceptación"],["P02","P02-T01",1,"Trabajo","Definir guiones, eventos y derivación humana",2,"Guiones y límites aprobados"],["P02","P02-T02",1,"Trabajo","Configurar API, webhook y recepción segura",4,"Mensajes entrantes y salientes trazables"],["P02","P02-T03",1,"Trabajo","Conectar consentimiento y agenda",3,"Solo contacta destinatarios habilitados"],["P02","P02-T04",1,"Trabajo","Automatizar confirmación y recordatorio",3,"Recordatorios sin envíos duplicados"],["P02","P02-T05",1,"Trabajo","Probar y activar piloto con un runner",2,"Runner recibe derivaciones y confirma operación"],["P02","P02-T06",2,"Trabajo","Implementar reagenda y pedido de documentos",5,"Actualiza agenda y pendientes del caso"],["P02","P02-T07",2,"Trabajo","Añadir IA logística y escalamiento por dudas",4,"Dudas de asesoría pasan a una persona"],["P02","P02-T08",2,"Trabajo","Implementar reintentos, métricas y entrega",3,"Errores recuperables registrados y medidos"],["P02","P02-T09",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P02","P02-T10",2,"Reserva","Reserva de ajustes de la continuación",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P03","P03-T01",1,"Trabajo","Seleccionar muestras y campos con asesora",2,"Muestras y campos obligatorios acordados"],["P03","P03-T02",1,"Trabajo","Habilitar carga protegida y extracción OCR/IA",4,"Campos extraídos conservan referencia documental"],["P03","P03-T03",1,"Trabajo","Crear revisión y corrección de campos",3,"Operador confirma campos antes de calcular"],["P03","P03-T04",1,"Trabajo","Conectar calculadora actual y generar borrador",3,"Informe muestra datos y reglas utilizados"],["P03","P03-T05",1,"Trabajo","Validar piloto y entregar",2,"Casos de referencia revisados por asesora"],["P03","P03-T06",2,"Trabajo","Completar beneficios con reglas aprobadas disponibles",5,"Resultados contrastados con casos aprobados"],["P03","P03-T07",2,"Trabajo","Automatizar informe, archivo y trazabilidad",3,"Informe asociado a caso y consentimiento"],["P03","P03-T08",2,"Trabajo","Probar errores y publicar flujo completo",2,"Documento inválido va a revisión humana"],["P03","P03-T09",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P03","P03-T10",2,"Reserva","Reserva de ajustes de la continuación",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P06","P06-T01",1,"Trabajo","Definir preguntas y criterios de derivación",2,"Guion aprobado"],["P06","P06-T02",1,"Trabajo","Generar referencia y enlace desde simulador",2,"Conversación se asocia al resultado correcto"],["P06","P06-T03",1,"Trabajo","Implementar preentrevista y guardado de respuestas",4,"Contexto queda en CRM"],["P06","P06-T04",1,"Trabajo","Entregar resumen al runner y probar",3,"Runner recibe origen y datos autorizados"],["P06","P06-T05",1,"Trabajo","Publicar y documentar flujo",1,"Prueba completa con consentimiento y baja"],["P06","P06-T06",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P09","P09-T01",1,"Trabajo","Definir SLA, horario hábil y cinco contactos",2,"Reglas y excepciones acordadas"],["P09","P09-T02",1,"Trabajo","Registrar contactos y calcular tiempos",3,"Tiempo de respuesta reproducible por lead"],["P09","P09-T03",1,"Trabajo","Programar alertas y evitar duplicados",3,"Runner recibe avisos de casos pendientes"],["P09","P09-T04",1,"Trabajo","Añadir tablero y probar",3,"Listado coincide con casos de control"],["P09","P09-T05",1,"Trabajo","Publicar y capacitar",1,"Equipo puede registrar y cerrar alertas"],["P09","P09-T06",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P14","P14-T01",1,"Trabajo","Perfilar planillas y acordar diccionario",2,"Campos y claves de persona/caso definidos"],["P14","P14-T02",1,"Trabajo","Crear normalización y catálogos",3,"RUT y categorías quedan normalizados"],["P14","P14-T03",1,"Trabajo","Aplicar validaciones y detectar duplicados",2,"Errores se separan sin perder historial"],["P14","P14-T04",1,"Trabajo","Conciliar muestra y entregar excepciones",2,"Conteos y casos repetidos explicados"],["P14","P14-T05",1,"Trabajo","Documentar actualización y entregar",1,"Equipo puede mantener estructura"],["P14","P14-T06",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P17","P17-T01",1,"Trabajo","Elegir tema y estructura de guía",2,"Intención de búsqueda y fuentes acordadas"],["P17","P17-T02",1,"Trabajo","Crear plantilla y marcado técnico",2,"Página indexable y estructura validada"],["P17","P17-T03",1,"Trabajo","Redactar primera guía con apoyo IA",3,"Borrador con fuentes y CTA"],["P17","P17-T04",1,"Trabajo","Aplicar revisión y publicar",2,"Guía aprobada visible en sitio"],["P17","P17-T05",1,"Trabajo","Comprobar indexación técnica y medición",1,"Eventos de CTA y metadatos verificados"],["P17","P17-T06",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P18","P18-T01",1,"Trabajo","Especificar escenarios y casos de control",4,"Reglas del primer escenario aprobadas"],["P18","P18-T02",1,"Trabajo","Implementar primer escenario y pantalla",6,"Calculadora muestra supuestos y resultado"],["P18","P18-T03",1,"Trabajo","Validar primer escenario y publicar",4,"Casos aprobados coinciden"],["P18","P18-T04",2,"Trabajo","Implementar invalidez con reglas aprobadas",7,"Casos de invalidez revisados"],["P18","P18-T05",2,"Trabajo","Implementar pareja y sobrevivencia",9,"Ambos escenarios contrastados con ejemplos"],["P18","P18-T06",2,"Trabajo","Implementar cambio de modalidad",5,"Escenario compara alternativas según regla aprobada"],["P18","P18-T07",2,"Trabajo","Probar conjunto y documentar límites",5,"Regresión de escenarios originales y nuevos superada"],["P18","P18-T08",1,"Reserva","Reserva de ajustes del primer entregable",3,"Solo se consume si surge trabajo adicional dentro del alcance"],["P18","P18-T09",2,"Reserva","Reserva de ajustes de la continuación",3,"Solo se consume si surge trabajo adicional dentro del alcance"],["P19","P19-T01",1,"Trabajo","Definir rúbrica y uso autorizado de grabaciones",2,"Categorías y permisos acordados"],["P19","P19-T02",1,"Trabajo","Crear carga y transcripción por lotes",4,"Audio vinculado a transcripción"],["P19","P19-T03",1,"Trabajo","Extraer objeciones y evidencia temporal",4,"Hallazgos llevan referencia a grabación"],["P19","P19-T04",1,"Trabajo","Revisar muestra y ajustar prompts",3,"Errores conocidos y correcciones registrados"],["P19","P19-T05",1,"Trabajo","Entregar reporte piloto",2,"Coordinador revisa resultados de muestra"],["P19","P19-T06",2,"Trabajo","Procesar las 30 grabaciones y anonimizar vista",3,"Lote completo con fallos separados"],["P19","P19-T07",2,"Trabajo","Crear tablero y procedimiento de actualización",4,"Equipo puede repetir el lote"],["P19","P19-T08",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P19","P19-T09",2,"Reserva","Reserva de ajustes de la continuación",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P22","P22-T01",1,"Trabajo","Auditar etiquetas y conversiones existentes",2,"Inventario y eventos duplicados identificados"],["P22","P22-T02",1,"Trabajo","Corregir conversión primaria y probar eventos",3,"Formulario/simulador registra evento esperado"],["P22","P22-T03",1,"Trabajo","Guardar identificadores y preparar cierre/valor",3,"Lead conserva vínculo a cierre cuando procede"],["P22","P22-T04",1,"Trabajo","Probar primera carga offline por CSV",2,"Diagnóstico de importación revisado"],["P22","P22-T05",2,"Trabajo","Automatizar exportación/carga acordada",4,"Carga repetible evita duplicados"],["P22","P22-T06",2,"Trabajo","Añadir conciliación y documentar",2,"Errores de atribución quedan visibles"],["P22","P22-T07",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P22","P22-T08",2,"Reserva","Reserva de ajustes de la continuación",1,"Solo se consume si surge trabajo adicional dentro del alcance"],["P24","P24-T01",1,"Trabajo","Seleccionar documentos y preguntas de evaluación",3,"Corpus y muestra de preguntas acordados"],["P24","P24-T02",1,"Trabajo","Ingerir, fragmentar e indexar documentos",4,"Cada fragmento conserva fuente y versión"],["P24","P24-T03",1,"Trabajo","Crear consulta con citas y abstención",4,"Sin evidencia suficiente solicita revisión"],["P24","P24-T04",1,"Trabajo","Probar consultas y entregar piloto interno",3,"Respuestas se contrastan con fuentes"],["P24","P24-T05",2,"Trabajo","Crear revisor de mensajes con reglas aprobadas",4,"Marca riesgos y propone cambios revisables"],["P24","P24-T06",2,"Trabajo","Evaluar errores, permisos y publicar",4,"Casos de prueba y límites documentados"],["P24","P24-T07",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P24","P24-T08",2,"Reserva","Reserva de ajustes de la continuación",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P26","P26-T01",1,"Trabajo","Auditar historial, etiquetas y variables",3,"Suficiencia de datos documentada"],["P26","P26-T02",1,"Trabajo","Definir ranking por reglas con negocio",3,"Factores y ponderaciones aprobados"],["P26","P26-T03",1,"Trabajo","Integrar ranking explicable en cola",3,"Runner ve prioridad y razones"],["P26","P26-T04",1,"Trabajo","Validar orden y entregar primera versión",2,"No usa datos conocidos solo tras cierre"],["P26","P26-T05",2,"Trabajo","Entrenar modelo simple con separación temporal",5,"Métricas fuera de entrenamiento registradas"],["P26","P26-T06",2,"Trabajo","Comparar contra reglas y decidir despliegue",3,"Se publica solo si aporta resultado útil"],["P26","P26-T07",2,"Trabajo","Crear seguimiento de calidad y documentación",3,"Puede detectarse degradación del ranking"],["P26","P26-T08",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P26","P26-T09",2,"Reserva","Reserva de ajustes de la continuación",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P37","P37-T01",1,"Trabajo","Inventariar fuentes y acordar conteos de control",2,"Fuentes y ventana de corte acordadas"],["P37","P37-T02",1,"Trabajo","Respaldar origen y preparar acceso seguro",2,"Copia recuperable y permisos comprobados"],["P37","P37-T03",1,"Trabajo","Mapear campos y migrar muestra",4,"Muestra conserva claves e historial"],["P37","P37-T04",1,"Trabajo","Conciliar muestra y preparar reversión",2,"Diferencias explicadas antes del corte"],["P37","P37-T05",2,"Trabajo","Ejecutar carga final y separar excepciones",4,"Filas cargadas/rechazadas quedan contadas"],["P37","P37-T06",2,"Trabajo","Conciliar reportes y cambiar operación diaria",3,"Totales y casos coinciden con origen"],["P37","P37-T07",2,"Trabajo","Acompañar primer uso y entregar",2,"Equipo completa flujo real y conoce reversión"],["P37","P37-T08",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"],["P37","P37-T09",2,"Reserva","Reserva de ajustes de la continuación",1,"Solo se consume si surge trabajo adicional dentro del alcance"],["P38","P38-T01",1,"Trabajo","Confirmar versión y dependencias vigentes",2,"Versión de referencia y accesos confirmados"],["P38","P38-T02",1,"Trabajo","Crear alojamiento productivo y configuración",4,"Aplicación inicia separada de desarrollo"],["P38","P38-T03",1,"Trabajo","Crear BD, esquema y credenciales independientes",3,"Aplicación solo accede a su BD"],["P38","P38-T04",1,"Trabajo","Configurar dominio, HTTPS y permisos",2,"Acceso seguro con roles existentes"],["P38","P38-T05",1,"Trabajo","Adaptar despliegue y comprobar reversión",3,"Publicación repetible y reversión probada"],["P38","P38-T06",1,"Trabajo","Configurar respaldo y probar restauración",2,"Base temporal restaurada con éxito"],["P38","P38-T07",1,"Trabajo","Verificar monitoreo y flujos críticos",3,"Alertas y recorridos principales comprobados"],["P38","P38-T08",1,"Trabajo","Documentar y entregar operación",1,"Guía breve de publicación y recuperación"],["P38","P38-T09",1,"Reserva","Reserva de ajustes del primer entregable",2,"Solo se consume si surge trabajo adicional dentro del alcance"]],"Ejes y pesos":[["Ejes prioritarios y su peso"],["Los documentos ordenan prioridades pero no traen pesos numéricos: los pesos (celdas amarillas) son una propuesta mía. Cámbialos y todo se recalcula."],["Son 3 ejes que agrupan los 7 originales; abajo, en «De dónde salen los 3 ejes», está qué trae cada uno. El % de valor de cada proyecto se calcula con estos pesos."],["Eje","Nombre","Peso","Qué incluye","Pregunta que responde","Por qué es prioritario (según los documentos)","Se compone de (ejes anteriores y su peso original)"],["E1","Confianza y cumplimiento",30,"Cumplir la ley de datos (Ley 21.719), la publicidad y la imparcialidad, y poder demostrarlo: consentimiento trazable, fichas de justificación y resultados verificables que se pueden publicar.","¿Podemos vender sin riesgo legal y demostrar que lo hacemos bien?","TPI 2030 p.7: las dos amenazas que pueden detener el negocio son el registro único y el origen de los datos INFO. TPI 2030 p.1 y p.10-11 y plan de marketing p.4: mostrar resultados verificables es el diferenciador.","Cumplimiento y licitud de datos (20) + Prueba de resultados (liderazgo demostrable) (10)"],["E2","Crecimiento comercial",54,"Todo lo que trae y cierra clientes: convertir leads web en videollamada y oferta aceptada, responder rápido, pedir referidos y activar la cartera, y generar demanda propia con consentimiento y saldo alto.","¿Cuántos clientes más, y mejores, cerramos?","TPI 2030 p.1: subir la conversión web es la palanca de crecimiento más barata. Plan de marketing p.1 y p.6: referidos (motor 1) y demanda propia (motor 2, el reemplazo legal de las bases compradas).","Conversión web y velocidad de captura (20) + Referidos y cartera (17) + Demanda propia con consentimiento y saldo alto (17)"],["E3","Solidez y nuevos ingresos",16,"Que el negocio no dependa de una sola persona ni de una sola fuente de ingreso: Entidad con varios asesores, equipo y operación ordenada, e ingresos fuera de la comisión regulada del SCOMP.","¿El negocio aguanta un cambio (una persona, el decreto de comisión) y puede crecer?","TPI 2030 p.1: la Entidad es la prioridad de 2027 (se resuelve sobre todo con gestión legal, no con tecnología) y la meta es 8% del ingreso 2030 fuera del SCOMP.","Estructura y capacidad operativa (10) + Ingresos fuera del SCOMP y recurrencia (6)"],[null,"Suma de pesos (idealmente 100)",100],[],["De dónde salen los 3 ejes"],["Va en el eje","Eje anterior (ya no se puntúa)","Peso que tenía","Qué cubría"],["E1","Cumplimiento y licitud de datos",20,"Ley 21.719, consentimiento trazable, fichas de justificación, publicidad e imparcialidad, seguridad."],["E1","Prueba de resultados (liderazgo demostrable)",10,"Medir y publicar cuánto mejora la pensión de los clientes."],["E2","Conversión web y velocidad de captura",20,"Lead → videollamada → oferta aceptada; tiempo de respuesta."],["E2","Referidos y cartera",17,"Pedir referidos como sistema y mantener la relación con quien ya se pensionó."],["E2","Demanda propia con consentimiento y saldo alto",17,"Reemplazar las bases compradas y recuperar el valor por cierre."],["E3","Estructura y capacidad operativa",10,"Entidad multi-asesor, equipo, productividad y orden de la operación."],["E3","Ingresos fuera del SCOMP y recurrencia",6,"Líneas nuevas y relación recurrente para depender menos de la comisión regulada."],[],["Indicadores y metas por eje"],["Eje","Indicador","Hoy","Meta 2027","Meta 2030"],["E1","Cierres INFO con licitud demostrada","sin registro","100%","100%"],["E1","Recomendaciones con ficha de justificación","sin registro","100%","100%"],["E1","Sanciones / auditoría anual","sin dato","auditoría sin hallazgos graves","cero sanciones"],["E1","Clientes con ficha de resultado","0%","100%","100%"],["E1","Mejora promedio de pensión publicada","no se publica","primer dato (abr-jun)","informe anual revisado por tercero"],["E2","Conversión canal web","12%","16% (dic)","22%"],["E2","Respuesta al lead nuevo","sin medición","\u003c 1 hora (dic)","\u003c 30 min"],["E2","Asistencia a videollamada","sin línea base","definir tras línea base","—"],["E2","Días desde primer contacto a firma","sin línea base","reducir","—"],["E2","Cierres por referidos","56% (jul-nov)","45% o más","45%"],["E2","Referidos nuevos al mes","sin medición","30","—"],["E2","Revisiones agendadas (campaña PGU)","0","30 (sep)","—"],["E2","NPS post-firma","sin medición","medir","—"],["E2","Leads calificados al mes","sin medición","60","—"],["E2","Comisión promedio por cierre","36 UF (jul-nov)","40 UF","—"],["E2","Comisión total por mes","531 UF (oct)","840 UF (dic)","—"],["E2","Costo Google Ads por cierre web","$240.000","≤ $250.000","—"],["E2","Cierres por canal INFO","31% (jul-nov)","40% (TPI 2030)","20% o menos"],["E3","Asesores registrados","1","3","4 o más"],["E3","Cierres por mes","16,7","21","33"],["E3","Cierres en el año","~200 (2026)","250","400"],["E3","Runners activos","6","8 (jul)","—"],["E3","Ingreso fuera del SCOMP","0%","hasta 2%","8%"],["E3","Cartera en retiro programado contactada por alerta","0%","100% (piloto)","—"]],"Criterios HH":[["Criterios de estimación y capacidad mensual"],["Capacidad mensual de trabajo y criterios con que se estimaron las HH. Las celdas amarillas se pueden editar: la capacidad para proyectos se recalcula."],[],["Bolsa mensual total (HH)",30],["Coordinación general mensual (HH)",4],["Soporte general mensual (HH)",2],["Capacidad para proyectos (HH)",24],["Meta de entregables por mes",1.5],["HH disponibles por entregable objetivo",16],[],["Criterio","Aplicación"],["Unidad de esfuerzo","HH efectivas del proveedor trabajando con IA. Incluyen diseño, configuración, revisión, pruebas y entrega. Tiempo autónomo de IA y esperas externas no equivale automáticamente a HH."],["Calibración","Estimaciones preliminares por juicio técnico. No son horas históricas medidas. Revisar cada proyecto tras 1–2 HH de levantamiento y registrar horas reales."],["Reutilización","Se aprovechan CRM, roles, dashboard, agenda, RDS, contenedores y calculadora ya construidos. La existencia y calidad actual deben confirmarse antes de comenzar."],["Reserva","La columna Reserva es margen dentro del alcance, no facturación automática. Ya hay pruebas y entrega en las tareas. No agregar otro 50 % general."],["Tramo 1","Primer resultado descrito en el alcance de cada proyecto. Puede ser un piloto o factibilidad, no necesariamente toda la descripción original. Incluye su reserva asignada."],["Tramo 2","Continúa la versión inicial acotada. La suma de tramos incluye las reservas. No se vuelve a sumar el tramo 1 al total."],["Componentes compartidos","P02 construye el conector WhatsApp. P08 concentra consentimiento. P24 construye el motor RAG. P38 configura producción y respaldos. Los proyectos dependientes solo añaden su uso específico."],["CRM y HubSpot","P05 es una alternativa de migración, no una obligación. Las otras estimaciones suponen CRM TPI. Elegir HubSpot obliga a revisar las integraciones dependientes, no a sumar dos CRM."],["Factibilidad de P32","Las 10 HH iniciales solo cubren evaluación y reserva. Las 28 HH restantes son referencia condicional de piloto, sujetas a proveedor, API, permisos y contrato. No equivalen a puesta en producción garantizada."],["Datos previsionales","Reglas, cálculos y resultados esperados deben ser aprobados por la asesora. Los LLM ayudan a extraer y redactar. No sustituyen un motor de cálculo validado."],["Fechas y cumplimiento","Se conserva el documento original sin corregirlo. Sus fechas, afirmaciones legales y metas no fueron verificadas en esta estimación. TPI valida requisitos y textos con su asesoría."],["Costos externos","No incluyen AWS, licencias HubSpot, WhatsApp, modelos IA, transcripción, email, gas blockchain, proveedores financieros, revisión legal, asesoría previsional ni auditoría externa."],["Recurrentes","HH por proyecto activo y mes, orientativas. Cubren su operación técnica/contenido indicado. El soporte general mensual cubre incidentes no atribuibles. Programarlas explícitamente evita doble cobro y reduce capacidad de construcción."],["Capacidad mensual","La capacidad para proyectos aún no descuenta operación recurrente de proyectos activos. No se suman los recurrentes de todo el catálogo como si ya estuvieran implementados."],["Ritmo de entregas","La meta 1,5 se evalúa sobre entregables acotados. Una entrega inicial no equivale a cerrar un proyecto amplio. Dependencias y decisiones pueden extender el calendario sin consumir HH."],["Suma del catálogo","Incluye opciones y pilotos condicionados. No representa un compromiso de ejecutar todos ni una cotización cerrada. La implementación debe secuenciarse por dependencias."],["Límites de datos","P14 y P37 estiman dos planillas y hasta 10.000 filas. TPI corrige excepciones de contenido. Más fuentes, documentos escaneados o limpieza manual extensa requieren reestimar."],["Referencia TPI","Contexto de esta conversación, auditoría AWS del 1 de diciembre de 2026 y lecciones de despliegue leídas previamente. Sin inspección nueva del repositorio ni consola."]],"Familias":[["Familia","Qué agrupa","Qué problema general resuelve","Se compone de (familias anteriores)",null,null],["Atraer y convertir clientes","Todo lo que va desde que alguien descubre a TPI hasta que acepta una oferta: anuncios, sitio web y simulador, contenido, canales nuevos (empresas, licitación), seguimiento por WhatsApp, herramientas para la reunión y análisis de ventas.","El mercado crece, pero TPI captura menos: pierde clientes entre el lead, la videollamada y la oferta aceptada (el canal web tiene un techo de 12%), y las bases compradas ya no son una fuente segura.","Captación + Conversión y venta",null,null],["Cuidar la cartera y abrir nuevas líneas","Lo que pasa después de la firma y más allá de la comisión del SCOMP: referidos, boletín, revisión anual, alertas, panel del cliente y, más adelante, servicios nuevos (TPI Hogar, Finanzas Abiertas, sello blockchain).","Cada cliente es hoy una venta única: se corta el contacto al firmar, la cartera no se activa y casi todo el ingreso depende de una comisión regulada que puede bajar por decreto.","Cartera y posventa + Apuestas futuras",null,null],["Cimientos: datos, plataforma y operación","La base sobre la que se apoya todo lo demás: consentimiento y seguridad de datos, orden de las planillas, paso a producción, CRM, tablero de indicadores, normativa, equipo y comisiones.","Los datos están repartidos en planillas sin clave única ni consentimiento registrado, falta llevar el desarrollo y los datos reales a producción, y el negocio depende de pocas personas y de un solo registro. Eso frena todo lo demás y expone a sanciones.","Datos y cumplimiento + Gestión y equipo + Plataforma y producción",null,null]],"Plano XY":[["Corte de esfuerzo (HH Recalculadas)",24],["Corte de valor",0.3]],"Resumen":[["Ola 0 · Cimientos y obligatorios  (dic 2026 - ene 2027)"],["Ola 1 · No perder leads  (ene - mar 2027)"],["Ola 2 · Convertir y demostrar  (abr - jun 2027)"],["Ola 3 · Escalar según resultados  (jul - dic 2027)"]]}};
+const MODO_WEB = DATOS_WEB !== null;
+const enExcel = (conExcel, sinExcel) => MODO_WEB ? sinExcel : conExcel;
+
+/* ---------- lectura del .xlsx (zip + XML), sin librerías ---------- */
+async function leerXlsx(buffer){
+  const dv = new DataView(buffer);
+  let fin = -1;
+  for (let i = buffer.byteLength - 22; i >= Math.max(0, buffer.byteLength - 65557); i--){
+    if (dv.getUint32(i, true) === 0x06054b50){ fin = i; break; }
+  }
+  if (fin < 0) throw new Error("El archivo no es un .xlsx válido o se está guardando.");
+  const total = dv.getUint16(fin + 10, true);
+  let p = dv.getUint32(fin + 16, true);
+  const utf8 = new TextDecoder("utf-8");
+  const entradas = new Map();
+  for (let n = 0; n < total; n++){
+    const metodo = dv.getUint16(p + 10, true), tam = dv.getUint32(p + 20, true);
+    const largoNombre = dv.getUint16(p + 28, true), extra = dv.getUint16(p + 30, true), com = dv.getUint16(p + 32, true);
+    const local = dv.getUint32(p + 42, true);
+    entradas.set(utf8.decode(new Uint8Array(buffer, p + 46, largoNombre)), {metodo, tam, local});
+    p += 46 + largoNombre + extra + com;
+  }
+  async function xml(nombre){
+    const e = entradas.get(nombre);
+    if (!e) return null;
+    const inicio = e.local + 30 + dv.getUint16(e.local + 26, true) + dv.getUint16(e.local + 28, true);
+    let datos = new Uint8Array(buffer, inicio, e.tam);
+    let texto;
+    if (e.metodo === 0) texto = utf8.decode(datos);
+    else texto = await new Response(new Blob([datos]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    return new DOMParser().parseFromString(texto, "application/xml");
+  }
+  const todos = (nodo, nombre) => Array.from(nodo.getElementsByTagNameNS("*", nombre));
+  const libro = await xml("xl/workbook.xml");
+  const rels = await xml("xl/_rels/workbook.xml.rels");
+  if (!libro || !rels) throw new Error("El archivo no parece un libro de Excel.");
+  const destino = new Map(todos(rels, "Relationship").map(r => [r.getAttribute("Id"), r.getAttribute("Target")]));
+  const comunes = await xml("xl/sharedStrings.xml");
+  const cadenas = comunes ? todos(comunes, "si").map(si =>
+    todos(si, "t").filter(t => t.parentNode.localName !== "rPh").map(t => t.textContent).join("")) : [];
+
+  const hojas = {};
+  for (const h of todos(libro, "sheet")){
+    let ruta = destino.get(h.getAttribute("r:id"));
+    ruta = ruta.startsWith("/") ? ruta.slice(1) : "xl/" + ruta;
+    const doc = await xml(ruta);
+    const filas = [];
+    for (const c of todos(doc, "c")){
+      const m = /^([A-Z]+)(\d+)$/.exec(c.getAttribute("r"));
+      let col = 0;
+      for (const letra of m[1]) col = col * 26 + letra.charCodeAt(0) - 64;
+      const fila = Number(m[2]) - 1;
+      const tipo = c.getAttribute("t");
+      const v = todos(c, "v")[0];
+      const crudo = v ? v.textContent : "";
+      let valor = null;
+      if (tipo === "inlineStr") valor = todos(c, "t").map(t => t.textContent).join("");
+      else if (crudo === "" || tipo === "e") valor = null;
+      else if (tipo === "s") valor = cadenas[Number(crudo)];
+      else if (tipo === "str") valor = crudo;
+      else if (tipo === "b") valor = crudo === "1";
+      else valor = Number(crudo);
+      (filas[fila] || (filas[fila] = []))[col - 1] = valor;
+    }
+    hojas[h.getAttribute("name")] = Array.from(filas, f => f || []);
+  }
+  return hojas;
+}
+
+/* ---------- del Excel al modelo ---------- */
+const CUADRANTES = [
+  {q:"hacer", nombre:"Hacer ya", regla:"Mucho valor, poco esfuerzo."},
+  {q:"apuesta", nombre:"Apuestas estratégicas", regla:"Mucho valor, mucho esfuerzo."},
+  {q:"rapida", nombre:"Mejoras rápidas", regla:"Poco valor, poco esfuerzo."},
+  {q:"postergar", nombre:"Postergar o vigilar", regla:"Poco valor, mucho esfuerzo."},
+];
+const norma = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const texto = v => {
+  if (v === null || v === undefined) return "";
+  if (typeof v === "number") return v.toLocaleString("es-CL", {maximumFractionDigits:2});
+  const t = String(v).trim();
+  return t === "—" ? "" : t;
+};
+function numero(v){
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (typeof v !== "string" || !v.trim()) return null;
+  let t = v.replace(/\s|h$/gi, "");
+  const pct = t.endsWith("%");
+  if (pct) t = t.slice(0, -1);
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "");
+  const n = Number(t.replace(",", "."));
+  return Number.isFinite(n) ? (pct ? n / 100 : n) : null;
+}
+const fraccion = v => { const n = numero(v); return n === null ? null : (n > 1.5 ? n / 100 : n); };
+
+function construirModelo(hojas){
+  const hoja = nombre => {
+    const clave = Object.keys(hojas).find(k => norma(k) === norma(nombre));
+    if (!clave) throw new Error(`Falta la hoja «${nombre}» en el Excel.`);
+    return hojas[clave];
+  };
+  const avisos = [];
+  const proy = hoja("Proyectos"), matriz = hoja("Matriz de impacto"), hejes = hoja("Ejes y pesos"), plano = hoja("Plano XY");
+
+  /* ejes, pesos e indicadores */
+  const ejes = [], indicadores = [], equivalencias = [];
+  let modo = null, cols = {};
+  for (const f of hejes){
+    if (!f.some(c => c !== null && c !== undefined && String(c).trim() !== "")){ modo = null; continue; }
+    const a = String(f[0] ?? "").trim(), celdas = f.map(norma);
+    const buscar = (...inicios) => { for (const s of inicios){ const i = celdas.findIndex(c => c.startsWith(s)); if (i >= 0) return i; } return -1; };
+    if (norma(a) === "eje" && celdas.includes("peso")){
+      modo = "ejes";
+      cols = {peso:celdas.indexOf("peso"), incluye:buscar("que incluye", "que cubre"), pregunta:buscar("pregunta"),
+        porque:buscar("por que es prioritario", "por que"), compone:buscar("se compone")};
+      continue;
+    }
+    if (norma(a) === "eje" && celdas[1] === "indicador"){ modo = "ind"; continue; }
+    if (norma(a).startsWith("va en el eje") && (celdas[1] || "").startsWith("eje anterior")){ modo = "equiv"; continue; }
+    if (!/^E\d+$/i.test(a)) continue;
+    const id = a.toUpperCase(), leer = i => i < 0 ? "" : texto(f[i]);
+    if (modo === "ejes") ejes.push({id, nombre:texto(f[1]), peso:numero(f[cols.peso]) ?? 0, incluye:leer(cols.incluye), pregunta:leer(cols.pregunta), porque:leer(cols.porque), compone:leer(cols.compone)});
+    else if (modo === "ind") indicadores.push({eje:id, indicador:texto(f[1]), hoy:texto(f[2]), m27:texto(f[3]), m30:texto(f[4])});
+    else if (modo === "equiv") equivalencias.push({eje:id, nombre:texto(f[1]), peso:numero(f[2]), cubria:texto(f[3])});
+  }
+  for (const e of ejes) e.partes = equivalencias.filter(x => x.eje === e.id);
+  if (!ejes.length) avisos.push("No encontré ejes ni pesos en la hoja «Ejes y pesos».");
+
+  /* puntajes por proyecto */
+  const columnasEje = (matriz[0] || []).map((c, i) => ({i, m:/^\s*(E\d+)/i.exec(String(c ?? ""))})).filter(x => x.m).map(x => ({i:x.i, id:x.m[1].toUpperCase()}));
+  const puntajes = new Map();
+  for (const f of matriz.slice(1)){
+    const id = String(f[0] ?? "").trim();
+    if (id) puntajes.set(id, Object.fromEntries(columnasEje.map(c => [c.id, numero(f[c.i]) ?? 0])));
+  }
+
+  /* detalle por proyecto (hoja opcional) */
+  const detalles = new Map();
+  const claveDet = Object.keys(hojas).find(k => norma(k) === "detalle de proyectos");
+  if (!claveDet) avisos.push("Falta la hoja «Detalle de proyectos»: las fichas mostrarán solo el resumen de cada proyecto.");
+  else {
+    const filas = hojas[claveDet];
+    const iCab = filas.findIndex(f => f.some(c => norma(c) === "id") && f.some(c => norma(c).startsWith("de que se trata")));
+    if (iCab < 0) avisos.push("En la hoja «Detalle de proyectos» no encuentro la fila de títulos (ID, De qué se trata…).");
+    else {
+      const t = filas[iCab].map(norma);
+      const ix = (...ini) => { for (const s of ini){ const i = t.findIndex(c => c.startsWith(s)); if (i >= 0) return i; } return -1; };
+      const k = {id:t.indexOf("id"), que:ix("de que se trata"), problema:ix("problema"), paraque:ix("para que"), ganamos:ix("que ganamos"), kpi:ix("como pega")};
+      for (const f of filas.slice(iCab + 1)){
+        const id = texto(f[k.id]);
+        if (!id) continue;
+        const g = i => i < 0 ? "" : texto(f[i]);
+        detalles.set(id, {que:g(k.que), problema:g(k.problema), paraque:g(k.paraque), ganamos:g(k.ganamos), kpi:g(k.kpi)});
+      }
+    }
+  }
+
+  /* familias (hoja opcional) */
+  let familias = [];
+  const claveFam = Object.keys(hojas).find(k => norma(k) === "familias");
+  if (claveFam){
+    const filas = hojas[claveFam];
+    const iCab = filas.findIndex(f => f.some(c => norma(c) === "familia") && f.some(c => norma(c).startsWith("que agrupa")));
+    if (iCab >= 0){
+      const t = filas[iCab].map(norma);
+      const ix = s => t.findIndex(c => c.startsWith(s));
+      const k = {nombre:t.indexOf("familia"), agrupa:ix("que agrupa"), problema:ix("que problema"), compone:ix("se compone")};
+      for (const f of filas.slice(iCab + 1)){
+        const nombre = texto(f[k.nombre]);
+        if (!nombre || /^total$/i.test(nombre)) continue;
+        const g = i => i < 0 ? "" : texto(f[i]);
+        familias.push({nombre, agrupa:g(k.agrupa), problema:g(k.problema), compone:g(k.compone)});
+      }
+    }
+  }
+
+  /* HH Recalculadas (hojas opcionales): esfuerzo por proyecto, sus tareas y los criterios de la estimación */
+  const hhPorId = new Map();
+  const hhCap = {bolsa:null, coord:null, soporte:null, proyectos:null, meta:null, porEntrega:null};
+  const hhCriterios = [];
+  const claveHH = Object.keys(hojas).find(k => ["hh recalculadas", "hh con ia"].includes(norma(k)));
+  const claveTar = Object.keys(hojas).find(k => norma(k) === "tareas hh");
+  const claveCri = Object.keys(hojas).find(k => norma(k) === "criterios hh");
+  if (claveHH){
+    const filas = hojas[claveHH];
+    const iCab = filas.findIndex(f => f.some(c => norma(c) === "id") && f.some(c => norma(c).startsWith("hh total")));
+    if (iCab < 0) avisos.push("En la hoja «HH Recalculadas» no encuentro la fila de títulos (ID, HH total…).");
+    else {
+      const t = filas[iCab].map(norma);
+      const ix = (...ini) => { for (const s of ini){ const i = t.findIndex(c => c.startsWith(s)); if (i >= 0) return i; } return -1; };
+      const k = {id:t.indexOf("id"), trabajo:ix("hh trabajo"), reserva:ix("hh reserva"), total:ix("hh total"), t1:ix("hh tramo 1"), t2:ix("hh tramo 2"),
+        rec:ix("hh recurrentes"), cond:ix("condicion"), entregable:ix("primer entregable"), incluye:ix("version inicial"),
+        exclusiones:ix("condiciones y exclusiones"), dependencias:ix("dependencias y reutilizacion")};
+      for (const f of filas.slice(iCab + 1)){
+        const id = texto(f[k.id]);
+        if (!/^P\d+$/i.test(id)) continue;
+        const g = i => i < 0 ? "" : texto(f[i]);
+        const n = i => i < 0 ? 0 : (numero(f[i]) ?? 0);
+        const cond = g(k.cond);
+        hhPorId.set(id, {trabajo:n(k.trabajo), reserva:n(k.reserva), total:n(k.total), t1:n(k.t1), t2:n(k.t2), rec:n(k.rec),
+          cond:norma(cond).startsWith("ver alcance") ? "" : cond, entregable:g(k.entregable), incluye:g(k.incluye),
+          exclusiones:g(k.exclusiones), dependencias:g(k.dependencias), tareas:[]});
+      }
+    }
+  } else if (claveTar) avisos.push("Hay hoja «Tareas HH» pero falta la hoja «HH Recalculadas»: no muestro las HH.");
+  if (claveHH && claveTar && hhPorId.size){
+    const filas = hojas[claveTar];
+    const iCab = filas.findIndex(f => f.some(c => norma(c) === "id") && f.some(c => norma(c).startsWith("codigo")));
+    if (iCab < 0) avisos.push("En la hoja «Tareas HH» no encuentro la fila de títulos (ID, Código tarea…).");
+    else {
+      const t = filas[iCab].map(norma);
+      const ix = s => t.findIndex(c => c.startsWith(s));
+      const k = {id:t.indexOf("id"), cod:ix("codigo"), tramo:ix("tramo"), tipo:ix("tipo"), tarea:ix("tarea"), hh:ix("hh"), criterio:ix("criterio")};
+      const sinFila = new Set();
+      for (const f of filas.slice(iCab + 1)){
+        const id = texto(f[k.id]);
+        if (!/^P\d+$/i.test(id)) continue;
+        const h = hhPorId.get(id);
+        if (!h){ sinFila.add(id); continue; }
+        const g = i => i < 0 ? "" : texto(f[i]);
+        h.tareas.push({cod:g(k.cod), tramo:k.tramo < 0 ? null : numero(f[k.tramo]), tipo:norma(g(k.tipo)) === "reserva" ? "reserva" : "trabajo",
+          tarea:g(k.tarea), hh:k.hh < 0 ? 0 : (numero(f[k.hh]) ?? 0), criterio:g(k.criterio)});
+      }
+      if (sinFila.size) avisos.push(`La hoja «Tareas HH» tiene tareas de ${[...sinFila].join(", ")}, que no están en «HH Recalculadas».`);
+    }
+    /* la suma de las tareas debe calzar con el total de cada proyecto */
+    for (const [id, h] of hhPorId){
+      if (!h.tareas.length) continue;
+      const s = h.tareas.reduce((a, x) => a + x.hh, 0);
+      if (h.total === 0){
+        h.trabajo = h.tareas.filter(x => x.tipo === "trabajo").reduce((a, x) => a + x.hh, 0);
+        h.reserva = s - h.trabajo;
+        h.t1 = h.tareas.filter(x => x.tramo === 1).reduce((a, x) => a + x.hh, 0);
+        h.total = s; h.t2 = s - h.t1;
+      } else if (Math.abs(s - h.total) > 0.05) avisos.push(`Las tareas de ${id} suman ${s.toLocaleString("es-CL")} HH y su total en «HH Recalculadas» es ${h.total.toLocaleString("es-CL")}.`);
+    }
+  }
+  if (claveHH && claveCri){
+    let enTabla = false;
+    for (const f of hojas[claveCri]){
+      const a = texto(f[0]), b = texto(f[1]), na = norma(a);
+      if (!a) continue;
+      if (na === "criterio" && norma(b).startsWith("aplicacion")){ enTabla = true; continue; }
+      if (enTabla){ if (b) hhCriterios.push([a, b]); continue; }
+      const v = numero(f[1]);
+      if (na.startsWith("bolsa mensual")) hhCap.bolsa = v;
+      else if (na.startsWith("coordinacion")) hhCap.coord = v;
+      else if (na.startsWith("soporte")) hhCap.soporte = v;
+      else if (na.startsWith("capacidad para proyectos")) hhCap.proyectos = v;
+      else if (na.startsWith("meta de entregables")) hhCap.meta = v;
+      else if (na.startsWith("hh disponibles")) hhCap.porEntrega = v;
+    }
+  }
+
+  /* cortes */
+  const corte = (inicio, defecto, f) => {
+    const fila = plano.find(x => norma(x[0]).startsWith(inicio));
+    const n = fila ? f(fila[1]) : null;
+    return n ?? defecto;
+  };
+  const cortes = {horas:corte("corte de esfuerzo", 100, numero), valor:corte("corte de valor", 0.3, fraccion)};
+
+  /* proyectos: las columnas se buscan por su título */
+  const titulos = (proy[0] || []).map(norma);
+  const col = (...inicios) => {
+    for (const s of inicios){
+      let i = titulos.indexOf(s);
+      if (i < 0) i = titulos.findIndex(t => t.startsWith(s));
+      if (i >= 0) return i;
+    }
+    return -1;
+  };
+  const C = {id:col("id"), nombre:col("proyecto"), claves:col("palabras clave"), familia:col("familia"), resumen:col("que busca lograr"),
+    kpi:col("kpi"), horas:col("hh recalculadas", "horas hombre", "horas"), valor:col("% de valor"), cuadrante:titulos.indexOf("cuadrante"),
+    sello:col("obligatorio"), depende:col("depende"), ola:col("ola"), plazo:col("plazo"), origen:col("origen"),
+    fuente:col("fuente"), doc:col("cuadrante en el doc"), confianza:col("confianza"), visible:titulos.indexOf("visible")};
+  const faltan = [["id","ID"],["nombre","Proyecto"],["horas","HH Recalculadas"]].filter(([k]) => C[k] < 0).map(x => x[1]);
+  if (faltan.length) throw new Error(`En la hoja «Proyectos» faltan las columnas: ${faltan.join(", ")}.`);
+
+  const proyectos = [], vistos = new Set();
+  const sumaPesos = ejes.reduce((s, e) => s + e.peso, 0);
+  for (const f of proy.slice(1)){
+    const leer = k => C[k] < 0 ? null : (f[C[k]] ?? null);
+    const id = texto(leer("id")), nombre = texto(leer("nombre"));
+    if (!id || !nombre) continue;
+    if (vistos.has(id)){ avisos.push(`El ID ${id} está repetido; solo muestro la primera fila.`); continue; }
+    vistos.add(id);
+    const p = {id, nombre,
+      claves:texto(leer("claves")).split(/[,;·|]/).map(s => s.trim()).filter(Boolean),
+      familia:texto(leer("familia")), resumen:texto(leer("resumen")), kpi:texto(leer("kpi")),
+      horas:numero(leer("horas")), sello:texto(leer("sello")), depende:texto(leer("depende")).split(/[,;]/).map(s => s.trim()).filter(Boolean),
+      ola:texto(leer("ola")), plazo:texto(leer("plazo")), origen:texto(leer("origen")), fuente:texto(leer("fuente")),
+      doc:texto(leer("doc")), confianza:texto(leer("confianza")), puntajes:puntajes.get(id) || null};
+    p.det = detalles.get(id) || null;
+    if (p.det && !Object.values(p.det).some(Boolean)) p.det = null;
+    p.hh = hhPorId.get(id) || null;
+    /* columna «Visible»: Sí / No; vacía cuenta como Sí */
+    p.avisos = [];
+    const marca = norma(leer("visible"));
+    p.visible = !["no", "n", "0", "false", "falso", "oculto"].includes(marca);
+    if (marca && !["si", "s", "1", "true", "verdadero", "visible", "x"].includes(marca) && p.visible)
+      p.avisos.push(`${id} tiene «${texto(leer("visible"))}» en la columna Visible; lo tomo como Sí (usa Sí o No).`);
+    /* eje principal: el de mayor puntaje (si hay empate, todos los empatados) */
+    p.principal = [];
+    if (p.puntajes){
+      const mx = Math.max(0, ...ejes.map(e => p.puntajes[e.id] || 0));
+      if (mx > 0) p.principal = ejes.filter(e => (p.puntajes[e.id] || 0) >= mx - 1e-9).map(e => e.id);
+    }
+
+    p.valor = fraccion(leer("valor"));
+    if (p.valor === null && p.puntajes && sumaPesos > 0)
+      p.valor = ejes.reduce((s, e) => s + (p.puntajes[e.id] || 0) * e.peso, 0) / (3 * sumaPesos);
+
+    const escrito = norma(leer("cuadrante"));
+    let q = CUADRANTES.find(c => norma(c.nombre) === escrito)?.q ?? null;
+    if (!escrito && p.valor !== null && p.horas !== null){
+      const alto = p.valor >= cortes.valor - 1e-9, corto = p.horas <= cortes.horas;
+      q = alto ? (corto ? "hacer" : "apuesta") : (corto ? "rapida" : "postergar");
+    }
+    p.q = (p.valor !== null && p.horas !== null) ? q : null;
+    if (p.horas === null) p.avisos.push(`${id} no tiene HH Recalculadas.`);
+    if (p.valor === null) p.avisos.push(`${id} no tiene % de valor ni puntajes en «Matriz de impacto».`);
+    else if (!p.q && escrito) p.avisos.push(`${id} tiene un cuadrante que no reconozco.`);
+    proyectos.push(p);
+  }
+  if (!proyectos.length) throw new Error("La hoja «Proyectos» no tiene filas con ID y nombre.");
+  /* las familias salen de la hoja «Familias»; las que usan los proyectos y no figuran allí se agregan al final */
+  for (const n of [...new Set(proyectos.map(p => p.familia).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es")))
+    if (!familias.some(f => f.nombre === n)) familias.push({nombre:n, agrupa:"", problema:"", compone:""});
+
+  /* nombres de las olas, desde la hoja Resumen */
+  const olas = new Map();
+  const claveResumen = Object.keys(hojas).find(k => norma(k) === "resumen");
+  for (const f of (claveResumen ? hojas[claveResumen] : [])){
+    const m = /^\s*(Ola\s*\d+)\s*·\s*([^(]+?)\s*(?:\(([^)]*)\))?\s*$/i.exec(String(f[0] ?? ""));
+    if (m) olas.set(norma(m[1]), {titulo:m[2], fechas:m[3] || ""});
+  }
+  /* el camino y los avisos de los proyectos se calculan en vista(), según cuáles estén visibles */
+  return {proyectos, ejes, familias, indicadores, cortes, olas, avisos, hayDetalle:Boolean(claveDet), hayVisible:C.visible >= 0,
+    hayHH:hhPorId.size > 0, hhCap, hhCriterios};
+}
+
+/* Qué proyectos se muestran, según la columna «Visible» del Excel:
+   "si" = solo los marcados Sí (lo normal al presentar), "no" = solo los marcados No, "todos" = todos.
+   Lo que no se muestra no aparece en ninguna vista, ni como requisito de otro proyecto. */
+function vista(modelo, modo){
+  const filtra = modelo.hayVisible && modo !== "todos";
+  const lista = filtra ? modelo.proyectos.filter(p => p.visible === (modo !== "no")) : modelo.proyectos;
+  const enVista = new Set(lista.map(p => p.id)), existentes = new Set(modelo.proyectos.map(p => p.id));
+  const proyectos = lista.map(p => ({...p, depende:p.depende.filter(d => enVista.has(d) || !existentes.has(d))}));
+  const avisos = [...modelo.avisos];
+  for (const p of proyectos) avisos.push(...p.avisos);
+  if (modelo.hayDetalle){
+    const sin = proyectos.filter(p => !p.det).map(p => p.id);
+    if (sin.length) avisos.push(`Sin texto de detalle en la hoja «Detalle de proyectos»: ${sin.slice(0, 8).join(", ")}${sin.length > 8 ? ` y ${sin.length - 8} más` : ""}.`);
+  }
+  if (modelo.hayHH){
+    const sin = proyectos.filter(p => !p.hh).map(p => p.id);
+    if (sin.length) avisos.push(`Sin fila en la hoja «HH Recalculadas»:${sin.slice(0, 8).join(", ")}${sin.length > 8 ? ` y ${sin.length - 8} más` : ""}.`);
+  }
+  const camino = calcularCamino(proyectos, avisos);
+  return {...modelo, proyectos, avisos, camino};
+}
+
+/* ---------- dependencias: pasos, rutas y vínculos (todo sale de la columna «Depende de») ---------- */
+const numOla = t => { const s = norma(t); const m = /^ola\s*(\d+)/.exec(s); return m ? Number(m[1]) : (/adelante/.test(s) ? 99 : null); };
+const ordenId = (a, b) => a.localeCompare(b, "es", {numeric:true});
+
+function calcularCamino(proyectos, avisos){
+  const porId = new Map(proyectos.map(p => [p.id, p]));
+  const req = new Map(), abre = new Map(proyectos.map(p => [p.id, []]));
+  for (const p of proyectos){
+    const validos = [];
+    for (const d of p.depende){
+      if (d === p.id) avisos.push(`${p.id} aparece como requisito de sí mismo.`);
+      else if (!porId.has(d)) avisos.push(`${p.id} depende de ${d}, que no está en la hoja Proyectos.`);
+      else if (!validos.includes(d)) validos.push(d);
+    }
+    req.set(p.id, validos);
+    for (const d of validos) abre.get(d).push(p.id);
+  }
+
+  /* paso de cada proyecto = largo de su cadena de requisitos más larga; un vínculo que cierra un ciclo no cuenta */
+  const nivel = new Map(), enPila = new Set(), cierran = new Set();
+  const visitar = id => {
+    if (nivel.has(id)) return nivel.get(id);
+    enPila.add(id);
+    let n = 0;
+    for (const d of req.get(id)){
+      if (enPila.has(d)){
+        if (!cierran.has(`${d}→${id}`)) avisos.push(`Dependencia circular: ${id} necesita a ${d}, y ${d} ya depende (directa o indirectamente) de ${id}.`);
+        cierran.add(`${d}→${id}`);
+        continue;
+      }
+      n = Math.max(n, visitar(d) + 1);
+    }
+    enPila.delete(id);
+    nivel.set(id, n);
+    return n;
+  };
+  proyectos.forEach(p => visitar(p.id));
+
+  const aristas = [];
+  for (const p of proyectos) for (const d of req.get(p.id)) aristas.push({de:d, a:p.id, ciclo:cierran.has(`${d}→${p.id}`), redundante:false});
+  /* redundante: A → C cuando ya existe A → … → C por otro lado */
+  const sig = new Map(proyectos.map(p => [p.id, []]));
+  for (const e of aristas) if (!e.ciclo) sig.get(e.de).push(e.a);
+  for (const e of aristas){
+    if (e.ciclo) continue;
+    const pila = sig.get(e.de).filter(x => x !== e.a), vistos = new Set();
+    while (pila.length){
+      const x = pila.pop();
+      if (x === e.a){ e.redundante = true; break; }
+      if (vistos.has(x)) continue;
+      vistos.add(x);
+      pila.push(...sig.get(x));
+    }
+  }
+
+  const cierre = (id, vecinos) => {
+    const vistos = new Set(), pila = [...vecinos.get(id)];
+    while (pila.length){
+      const x = pila.pop();
+      if (x === id || vistos.has(x)) continue;
+      vistos.add(x);
+      pila.push(...vecinos.get(x));
+    }
+    return vistos;
+  };
+  const antes = new Map(), despues = new Map();
+  for (const p of proyectos){ antes.set(p.id, cierre(p.id, req)); despues.set(p.id, cierre(p.id, abre)); }
+
+  /* columnas: un paso por columna; dentro de cada una, ordenados para que los vínculos se crucen poco */
+  const sueltos = proyectos.filter(p => !req.get(p.id).length && !abre.get(p.id).length);
+  const conectados = proyectos.filter(p => req.get(p.id).length || abre.get(p.id).length);
+  const pasos = [...new Set(conectados.map(p => nivel.get(p.id)))].sort((a, b) => a - b);
+  const columnas = pasos.map(n => conectados.filter(p => nivel.get(p.id) === n)
+    .sort((a, b) => (numOla(a.ola) ?? 98) - (numOla(b.ola) ?? 98) || ordenId(a.id, b.id)).map(p => p.id));
+  const pos = new Map();
+  const fijar = col => col.forEach((id, i) => pos.set(id, (i + .5) / col.length));
+  columnas.forEach(fijar);
+  const media = (id, vecinos) => {
+    const v = vecinos.get(id).filter(x => pos.has(x));
+    return v.length ? v.reduce((s, x) => s + pos.get(x), 0) / v.length : pos.get(id);
+  };
+  for (let ronda = 0; ronda < 4; ronda++){
+    for (let k = 1; k < columnas.length; k++){
+      const m = new Map(columnas[k].map(id => [id, media(id, req)]));
+      columnas[k].sort((a, b) => m.get(a) - m.get(b)); fijar(columnas[k]);
+    }
+    for (let k = columnas.length - 2; k >= 0; k--){
+      const m = new Map(columnas[k].map(id => [id, media(id, abre)]));
+      columnas[k].sort((a, b) => m.get(a) - m.get(b)); fijar(columnas[k]);
+    }
+  }
+
+  const olaAlReves = aristas.filter(e => { const a = numOla(porId.get(e.de).ola), b = numOla(porId.get(e.a).ola); return a !== null && b !== null && a > b; });
+  return {porId, req, abre, nivel, aristas, antes, despues, sueltos, columnas, olaAlReves};
+}
+
+/* ---------- utilidades de interfaz ---------- */
+const $ = id => document.getElementById(id);
+function el(etiqueta, atributos, ...hijos){
+  const n = document.createElement(etiqueta);
+  for (const [k, v] of Object.entries(atributos || {})){
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...hijos.flat(Infinity).filter(h => h !== null && h !== undefined && h !== false && h !== ""));
+  return n;
+}
+function sv(etiqueta, atributos, ...hijos){
+  const n = document.createElementNS("http://www.w3.org/2000/svg", etiqueta);
+  for (const [k, v] of Object.entries(atributos || {})) n.setAttribute(k, v);
+  n.append(...hijos);
+  return n;
+}
+const horasTxt = n => n === null ? "sin HH" : `${n.toLocaleString("es-CL", {maximumFractionDigits:1})} HH`;
+const pct = v => v === null ? "—" : `${Math.round(v * 100)}%`;
+const suma = lista => lista.reduce((s, p) => s + (p.horas || 0), 0);
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+const colorDe = q => q ? `var(--${q})` : "var(--postergar)";
+const numHH = n => n.toLocaleString("es-CL", {maximumFractionDigits:1});
+const hhTxt = n => `${numHH(n)} HH`;
+const sumaHH = (lista, k = "total") => lista.reduce((s, p) => s + (p.hh ? p.hh[k] : 0), 0);
+const porValor = (a, b) => (b.valor ?? -1) - (a.valor ?? -1) || (a.horas ?? 0) - (b.horas ?? 0) || a.id.localeCompare(b.id, "es", {numeric:true});
+
+let M = null;            /* lo que se muestra (según «Visible») */
+let MT = null;           /* todo lo que trae el Excel */
+let modoVisible = "si";  /* "si" | "no" | "todos" */
+let verResumen = false;
+const filtro = {texto:"", familia:"", eje:"", ola:"", origen:""};
+
+function pasa(p){
+  if (filtro.familia && p.familia !== filtro.familia) return false;
+  if (filtro.ola && p.ola !== filtro.ola) return false;
+  if (filtro.origen && p.origen !== filtro.origen) return false;
+  if (filtro.eje && !p.principal.includes(filtro.eje)) return false;
+  if (filtro.texto){
+    const hh = p.hh ? [p.hh.cond, p.hh.entregable, p.hh.incluye, p.hh.exclusiones, p.hh.dependencias, ...p.hh.tareas.map(t => t.tarea)] : [];
+    const todo = norma([p.id, p.nombre, p.claves.join(" "), p.resumen, p.kpi, p.familia, ...Object.values(p.det || {}), ...hh].join(" "));
+    if (!norma(filtro.texto).split(" ").every(t => todo.includes(t))) return false;
+  }
+  return true;
+}
+
+/* ---------- mapa de cuadrantes ---------- */
+function ficha(p){
+  const cuerpo = (!verResumen && p.claves.length)
+    ? el("div", {class:"claves"}, p.claves.map(c => el("span", null, c)))
+    : el("div", {class:"texto"}, p.resumen);
+  return el("button", {class:"ficha", type:"button", "data-id":p.id, onclick:() => abrir(p.id)},
+    el("span", {class:"arriba"}, el("span", {class:"id"}, p.id), p.sello ? el("span", {class:"sello"}, p.sello) : el("span", {title:p.familia}, p.familia)),
+    el("span", {class:"nombre"}, p.nombre),
+    cuerpo,
+    el("span", {class:"medida"},
+      el("span", {class:"barra"}, el("i", {style:`width:${Math.min(100, (p.valor || 0) * 100)}%`})),
+      el("b", {title:"% de valor"}, pct(p.valor)),
+      el("span", {title:"HH Recalculadas: esfuerzo estimado sumando las tareas del proyecto"}, horasTxt(p.horas)),
+      p.hh ? el("span", {class:"hh", title:enExcel("Primer entregable y continuación, según la hoja «HH Recalculadas»", "Primer entregable y continuación")},
+        p.hh.t2 > 0 ? el("span", null, "2 tramos: ", el("b", null, numHH(p.hh.t1)), " + ", el("b", null, numHH(p.hh.t2)), " HH") : "1 entrega") : null));
+}
+
+function pintarMapa(){
+  const mapa = $("mapa");
+  mapa.replaceChildren(
+    el("div", {class:"eje-y"}, `Valor →  (corte ${pct(M.cortes.valor)})`),
+    ...CUADRANTES.map(c => {
+      const todos = M.proyectos.filter(p => p.q === c.q);
+      const lista = todos.filter(pasa).sort(porValor);
+      const cuenta = lista.length === todos.length ? plural(todos.length, "proyecto", "proyectos") : `${lista.length} de ${todos.length}`;
+      return el("div", {class:"cuadrante", "data-q":c.q},
+        el("header", null, el("h3", null, c.nombre), el("span", {class:"cifra"}, `${cuenta} · ${horasTxt(suma(lista))}`)),
+        el("p", {class:"regla"}, c.regla),
+        lista.length ? el("div", {class:"fichas"}, lista.map(ficha))
+                     : el("p", {class:"vacio"}, todos.length ? "Ninguno coincide con el filtro." : "No hay proyectos en este cuadrante."));
+    }),
+    el("div", {class:"eje-x"}, `Esfuerzo en HH Recalculadas →  (corte ${horasTxt(M.cortes.horas)})`));
+
+  const sueltos = M.proyectos.filter(p => !p.q && pasa(p));
+  $("sin-clasificar").replaceChildren(...(sueltos.length ? [
+    el("p", {class:"nota"}, enExcel("Sin clasificar: completa sus HH, puntajes o cuadrante en el Excel.", "Sin clasificar: faltan sus HH, puntajes o cuadrante.")),
+    el("div", {class:"fichas"}, sueltos.map(ficha))] : []));
+}
+
+/* ---------- plano XY ---------- */
+function pintarPlano(){
+  if ($("vista-mapa").hidden) return;
+  const lienzo = $("lienzo");
+  const datos = M.proyectos.filter(p => p.horas !== null && p.valor !== null);
+  $("nota-plano").textContent = `Cada punto es un proyecto; pulsa uno para ver cuál es. Las líneas punteadas son los cortes: ${horasTxt(M.cortes.horas)} y ${pct(M.cortes.valor)} de valor.`;
+  $("leyenda").replaceChildren(
+    ...CUADRANTES.map(c => el("span", null, el("i", {style:`background:${colorDe(c.q)}`}), c.nombre)),
+    el("span", null, el("i", {class:"aro"}), "Con aro: obligatorio o habilitador"));
+  if (!datos.length){ lienzo.replaceChildren(el("p", {class:"vacio"}, "No hay proyectos con HH y valor.")); return; }
+
+  const ancho = Math.max(320, lienzo.clientWidth - 22);
+  const alto = Math.round(Math.min(640, Math.max(380, ancho * 0.52)));
+  const m = {i:52, d:14, a:10, b:44};
+  const w = ancho - m.i - m.d, h = alto - m.a - m.b;
+  const maxH = Math.max(...datos.map(p => p.horas), M.cortes.horas * 1.5) * 1.06;
+  const pasoX = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000].find(s => maxH / s <= (ancho < 600 ? 5 : 10)) || 10000;
+  const topeX = Math.ceil(maxH / pasoX) * pasoX;
+  const topeY = Math.min(1.1, Math.ceil((Math.max(...datos.map(p => p.valor), M.cortes.valor) + 0.08) * 10) / 10);
+  const x = v => m.i + v / topeX * w;
+  const y = v => m.a + h - v / topeY * h;
+  const svg = sv("svg", {viewBox:`0 0 ${ancho} ${alto}`, height:alto, role:"group", "aria-label":"Plano de valor contra esfuerzo"});
+
+  const cx = x(Math.min(M.cortes.horas, topeX)), cy = y(Math.min(M.cortes.valor, topeY));
+  const zonas = [["hacer", m.i, m.a, cx, cy], ["apuesta", cx, m.a, m.i + w, cy], ["rapida", m.i, cy, cx, m.a + h], ["postergar", cx, cy, m.i + w, m.a + h]];
+  for (const [q, x1, y1, x2, y2] of zonas)
+    svg.append(sv("rect", {x:x1, y:y1, width:Math.max(0, x2 - x1), height:Math.max(0, y2 - y1), style:`fill:var(--${q}-t)`}));
+  for (let v = 0; v <= topeY + 1e-9; v += 0.1){
+    svg.append(sv("line", {class:"rejilla", x1:m.i, x2:m.i + w, y1:y(v), y2:y(v)}),
+               sv("text", {x:m.i - 8, y:y(v) + 4, "text-anchor":"end"}, pct(v)));
+  }
+  for (let v = 0; v <= topeX; v += pasoX)
+    svg.append(sv("text", {x:x(v), y:m.a + h + 18, "text-anchor":"middle"}, v.toLocaleString("es-CL")));
+  svg.append(
+    sv("line", {class:"base", x1:m.i, x2:m.i + w, y1:m.a + h, y2:m.a + h}),
+    sv("line", {class:"base", x1:m.i, x2:m.i, y1:m.a, y2:m.a + h}),
+    sv("text", {x:m.i + w / 2, y:alto - 4, "text-anchor":"middle"}, "Esfuerzo (HH Recalculadas)"),
+    sv("text", {x:12, y:m.a + h / 2, "text-anchor":"middle", transform:`rotate(-90 12 ${m.a + h / 2})`}, "% de valor"),
+    sv("line", {class:"corte", x1:cx, x2:cx, y1:m.a, y2:m.a + h}),
+    sv("line", {class:"corte", x1:m.i, x2:m.i + w, y1:cy, y2:cy}));
+  const nombreZona = (t, px, py, ancla) => svg.append(sv("text", {class:"zona-nombre", x:px, y:py, "text-anchor":ancla}, t));
+  nombreZona("Hacer ya", m.i + 8, m.a + 18, "start");
+  nombreZona(ancho < 600 ? "Apuestas" : "Apuestas estratégicas", m.i + w - 8, m.a + 18, "end");
+  nombreZona("Mejoras rápidas", m.i + 8, m.a + h - 8, "start");
+  nombreZona(ancho < 600 ? "Postergar" : "Postergar o vigilar", m.i + w - 8, m.a + h - 8, "end");
+
+  /* puntos que coinciden exactamente comparten marca */
+  const grupos = new Map();
+  for (const p of datos){
+    const k = `${p.horas}|${p.valor.toFixed(4)}`;
+    (grupos.get(k) || grupos.set(k, []).get(k)).push(p);
+  }
+  const puntos = [...grupos.values()].map(g => ({g, px:x(g[0].horas), py:y(g[0].valor), etiqueta:g.map(p => p.id).join(", ")}));
+  const puestas = [];
+  const cruce = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const globo = el("div", {class:"globo", hidden:true});
+
+  for (const pt of puntos){
+    const an = pt.etiqueta.length * 6.4 + 2, al = 12;
+    const opciones = [[9, -al / 2, "start"], [-9 - an, -al / 2, "end"], [-an / 2, -9 - al, "middle"], [-an / 2, 9, "middle"],
+                      [7, -7 - al, "start"], [-7 - an, -7 - al, "end"], [7, 7, "start"], [-7 - an, 7, "end"]];
+    let mejor = null;
+    for (const [dx, dy, ancla] of opciones){
+      const caja = [pt.px + dx, pt.py + dy, pt.px + dx + an, pt.py + dy + al];
+      let costo = puestas.reduce((s, c) => s + cruce(caja, c), 0);
+      for (const o of puntos) if (o !== pt) costo += cruce(caja, [o.px - 8, o.py - 8, o.px + 8, o.py + 8]);
+      if (caja[0] < m.i || caja[2] > m.i + w) costo += 500;
+      if (!mejor || costo < mejor.costo) mejor = {costo, caja, ancla};
+    }
+    puestas.push(mejor.caja);
+
+    const visibles = pt.g.filter(pasa);
+    const principal = visibles[0] || pt.g[0];
+    const descripcion = pt.g.map(p => `${p.id} ${p.nombre}, ${pct(p.valor)} de valor, ${horasTxt(p.horas)}`).join(". ");
+    const g = sv("g", {class:`punto${visibles.length ? "" : " fuera"}`, tabindex:"0", role:"button", "aria-label":descripcion, "data-id":principal.id});
+    g.append(sv("circle", {class:"toque", cx:pt.px, cy:pt.py, r:13}),
+             sv("circle", {class:"marca-p", cx:pt.px, cy:pt.py, r:6.5, style:`fill:${colorDe(principal.q)}`}));
+    if (pt.g.some(p => p.sello)) g.append(sv("circle", {class:"aro", cx:pt.px, cy:pt.py, r:9}));
+    const tx = mejor.ancla === "start" ? mejor.caja[0] : mejor.ancla === "end" ? mejor.caja[2] : (mejor.caja[0] + mejor.caja[2]) / 2;
+    if (ancho >= 480) g.append(sv("text", {class:"id-punto", x:tx, y:mejor.caja[3] - 2, "text-anchor":mejor.ancla}, pt.etiqueta));
+
+    const mostrar = () => {
+      globo.replaceChildren(...pt.g.map(p => el("div", null, el("b", null, `${pct(p.valor)} · ${horasTxt(p.horas)}`),
+        `${p.id} ${p.nombre}`, p.claves.length ? el("div", null, p.claves.join(" · ")) : null)));
+      globo.hidden = false;
+      const escala = (lienzo.clientWidth - 22) / ancho;
+      const izq = pt.px * escala + 10;
+      globo.style.left = `${izq + globo.offsetWidth + 20 > lienzo.clientWidth ? izq - globo.offsetWidth - 20 : izq + 14}px`;
+      globo.style.top = `${Math.max(6, pt.py * escala - 10)}px`;
+    };
+    const ocultar = () => { globo.hidden = true; };
+    g.addEventListener("pointerenter", mostrar); g.addEventListener("focus", mostrar);
+    g.addEventListener("pointerleave", ocultar); g.addEventListener("blur", ocultar);
+    g.addEventListener("click", () => { ocultar(); abrir(principal.id); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); ocultar(); abrir(principal.id); } });
+    svg.append(g);
+  }
+  lienzo.replaceChildren(svg, globo);
+}
+
+/* ---------- olas ---------- */
+function pintarOlas(){
+  const porOla = new Map();
+  for (const p of M.proyectos.filter(pasa)){
+    const k = p.ola || "Sin ola";
+    (porOla.get(k) || porOla.set(k, []).get(k)).push(p);
+  }
+  const numeroOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : null; };
+  const linea = p => el("button", {class:"linea-p", type:"button", onclick:() => abrir(p.id)},
+    el("i", {style:`--c:${colorDe(p.q)}`}), el("span", {class:"id"}, p.id), el("span", {class:"n"}, p.nombre), el("span", {class:"h"}, horasTxt(p.horas)));
+  const claves = [...porOla.keys()];
+  const numeradas = claves.filter(k => numeroOla(k) !== null).sort((a, b) => numeroOla(a) - numeroOla(b));
+  $("olas").replaceChildren(...numeradas.map(k => {
+    const lista = porOla.get(k).sort(porValor), info = M.olas.get(norma(k));
+    return el("div", {class:"ola"},
+      el("h3", null, info ? `${k}: ${info.titulo}` : k),
+      el("div", {class:"cifra"}, [info?.fechas, plural(lista.length, "proyecto", "proyectos"), horasTxt(suma(lista))].filter(Boolean).join(" · ")),
+      lista.map(linea));
+  }));
+  $("olas-resto").replaceChildren(...claves.filter(k => numeroOla(k) === null).map(k => {
+    const lista = porOla.get(k).sort(porValor);
+    return el("details", {class:"mas"}, el("summary", null, `${k}: ${plural(lista.length, "proyecto", "proyectos")}, ${horasTxt(suma(lista))}`),
+      el("div", {class:"ola"}, lista.map(linea)));
+  }));
+}
+
+/* ---------- ejes y familias ---------- */
+const NIVELES = [[2.5, "Directo"], [1.5, "Relevante"], [0.5, "Indirecto"], [0, "No aporta"]];
+const nivelDe = n => NIVELES.find(([min]) => n >= min - 1e-9)[1];
+const decimal = n => n.toLocaleString("es-CL", {minimumFractionDigits:1, maximumFractionDigits:1});
+const pastillas = lista => el("div", {class:"chips"}, lista.map(t => el("span", {class:"chip"}, el("span", null, t))));
+
+function aplicarFiltro(clave, valor){
+  filtro[clave] = valor;
+  $(clave === "familia" ? "f-familia" : "f-eje").value = valor;
+  pintarFiltrado();
+  $("mapa").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function pintarEjes(){
+  const total = M.ejes.reduce((s, e) => s + e.peso, 0) || 1;
+  $("ejes-titulo").textContent = `Los ${M.ejes.length} ejes: para qué sirve cada proyecto`;
+  $("ejes").replaceChildren(...M.ejes.map((e, i) => {
+    const principales = M.proyectos.filter(p => p.principal.includes(e.id));
+    const ind = M.indicadores.filter(x => x.eje === e.id);
+    const partes = e.partes.length ? e.partes.map(x => x.peso !== null ? `${x.nombre} (${x.peso.toLocaleString("es-CL")})` : x.nombre)
+                                   : e.compone.split("+").map(s => s.trim()).filter(Boolean);
+    return el("article", {class:"tarjeta", style:`--t:var(--ej${(i % 3) + 1})`},
+      el("div", {class:"cab"}, el("h3", null, e.nombre), el("span", {class:"meta"}, `${e.id} · ${Math.round(e.peso / total * 100)}% del valor`)),
+      el("div", {class:"peso", role:"img", "aria-label":`Peso ${Math.round(e.peso / total * 100)}%`}, el("i", {style:`width:${e.peso / total * 100}%`})),
+      e.pregunta ? el("p", {class:"pregunta"}, e.pregunta) : null,
+      e.incluye ? [el("h4", null, "Qué incluye"), el("p", null, e.incluye)] : null,
+      partes.length ? [el("h4", null, "Reúne lo que antes eran"), pastillas(partes)] : null,
+      e.porque ? [el("h4", null, "Por qué es prioritario"), el("p", null, e.porque)] : null,
+      el("div", {class:"pie"},
+        el("span", null, `${plural(principales.length, "proyecto lo tiene", "proyectos lo tienen")} como eje principal`),
+        el("button", {class:"boton suave", type:"button", onclick:() => aplicarFiltro("eje", e.id)}, "Ver estos proyectos")),
+      ind.length ? el("details", null, el("summary", null, `Indicadores y metas (${ind.length})`),
+        el("div", {class:"tabla"}, el("table", null,
+          el("thead", null, el("tr", null, ["Indicador", "Hoy", "Meta 2027", "Meta 2030"].map(t => el("th", null, t)))),
+          el("tbody", null, ind.map(x => el("tr", null, [x.indicador, x.hoy, x.m27, x.m30].map(t => el("td", null, t)))))))) : null);
+  }));
+}
+
+function pintarFamilias(){
+  $("familias-titulo").textContent = `Las ${M.familias.length} familias: qué tipo de trabajo es`;
+  $("familias").replaceChildren(...M.familias.map(f => {
+    const lista = M.proyectos.filter(p => p.familia === f.nombre);
+    const partes = f.compone.split("+").map(s => s.trim()).filter(Boolean);
+    return el("article", {class:"tarjeta"},
+      el("div", {class:"cab"}, el("h3", null, f.nombre), el("span", {class:"meta"}, `${plural(lista.length, "proyecto", "proyectos")} · ${horasTxt(suma(lista))}`)),
+      f.agrupa ? [el("h4", null, "Qué agrupa"), el("p", null, f.agrupa)] : null,
+      f.problema ? [el("h4", null, "Qué problema general resuelve"), el("p", null, f.problema)] : null,
+      partes.length ? [el("h4", null, "Reúne lo que antes eran"), pastillas(partes)] : null,
+      el("div", {class:"pie"}, el("span", null, ""),
+        el("button", {class:"boton suave", type:"button", onclick:() => aplicarFiltro("familia", f.nombre)}, "Ver estos proyectos")));
+  }));
+}
+
+function pintarContexto(){
+  const partes = [];
+  const f = filtro.familia ? M.familias.find(x => x.nombre === filtro.familia) : null;
+  if (f) partes.push(el("div", null, el("b", null, `Familia · ${f.nombre}. `), f.agrupa,
+    f.problema ? el("div", {class:"sub"}, el("b", null, "Problema general: "), f.problema) : null));
+  const e = filtro.eje ? M.ejes.find(x => x.id === filtro.eje) : null;
+  if (e) partes.push(el("div", null, el("b", null, `Eje · ${e.nombre}. `), e.incluye,
+    el("div", {class:"sub"}, "Se muestran los proyectos cuyo mayor puntaje está en este eje.")));
+  $("contexto").hidden = !partes.length;
+  $("contexto").replaceChildren(...partes);
+}
+
+/* ---------- camino de dependencias ---------- */
+let fijado = null, verRedundantes = false, refCamino = null, anchoCamino = 0;
+
+function medirFiltros(){
+  const f = $("filtros");
+  document.documentElement.style.setProperty("--filtros-alto", getComputedStyle(f).position === "sticky" ? `${f.offsetHeight}px` : "0px");
+}
+
+function crearNodo(p, estilo){
+  const C = M.camino, pide = C.req.get(p.id), abre = C.abre.get(p.id);
+  const descripcion = [`${p.id} ${p.nombre}`, p.horas !== null ? horasTxt(p.horas) : null,
+    pide.length ? `Necesita ${pide.join(", ")}` : "No necesita otro proyecto", abre.length ? `Desbloquea ${abre.join(", ")}` : null].filter(Boolean).join(". ");
+  return el("button", {class:"nodo", type:"button", "data-id":p.id, style:`--c:${colorDe(p.q)};${estilo || ""}`, title:`${p.id} ${p.nombre}`, "aria-label":descripcion},
+    el("span", {class:"n-arriba"}, el("b", null, p.id), p.sello ? el("span", {class:"sello"}, p.sello) : null,
+      el("span", {class:"n-medida"}, `${horasTxt(p.horas)} · ${pct(p.valor)}`)),
+    el("span", {class:"n-nombre"}, p.nombre));
+}
+
+function resaltarCamino(id){
+  if (!refCamino) return;
+  const C = M.camino, A = id ? C.antes.get(id) : new Set(), D = id ? C.despues.get(id) : new Set();
+  for (const [pid, b] of refCamino.nodos){
+    const esAntes = pid !== id && A.has(pid), esDespues = pid !== id && D.has(pid) && !esAntes;
+    b.classList.toggle("sel", pid === id);
+    b.classList.toggle("antes", esAntes);
+    b.classList.toggle("despues", esDespues);
+    b.classList.toggle("apagado", !!id && pid !== id && !esAntes && !esDespues);
+  }
+  for (const v of refCamino.vinculos){
+    const enRuta = !!id && (v.e.a === id || A.has(v.e.a) || v.e.de === id || D.has(v.e.de));
+    v.g.classList.toggle("ruta", enRuta);
+    v.g.classList.toggle("apagado", !!id && !enRuta);
+    if (enRuta) refCamino.svg.append(v.g);
+  }
+}
+
+function elegirNodo(id){
+  fijado = id;
+  resaltarCamino(fijado);
+  pintarInfoCamino();
+  if (id) refCamino?.nodos.get(id)?.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+
+function pintarInfoCamino(){
+  const caja = $("camino-info"), C = M.camino;
+  const porPaso = (a, b) => C.nivel.get(a) - C.nivel.get(b) || ordenId(a, b);
+  const chip = (id, extra) => {
+    const p = C.porId.get(id);
+    return el("button", {class:"chip", type:"button", style:`--c:${colorDe(p.q)}`, title:p.nombre, onclick:() => elegirNodo(id)},
+      el("i"), el("span", null, [el("b", null, id), ` ${extra || p.nombre}`]));
+  };
+  caja.classList.toggle("activo", !!fijado);
+  if (!fijado){
+    const mas = [...C.porId.keys()].map(id => [id, C.despues.get(id).size]).filter(x => x[1] > 0)
+      .sort((a, b) => b[1] - a[1] || ordenId(a[0], b[0])).slice(0, 5);
+    caja.replaceChildren(
+      el("h3", null, "Cómo leerlo"),
+      el("p", null, "Cada flecha va de un proyecto a lo que viene después: si A → B, primero hay que hacer A. Pulsa un proyecto para ver su camino completo."),
+      ...(mas.length ? [el("h4", null, "Los que más desbloquean"), el("div", {class:"chips"}, mas.map(([id, n]) => chip(id, `desbloquea ${n}`)))] : []));
+    return;
+  }
+  const p = C.porId.get(fijado);
+  const A = [...C.antes.get(fijado)].sort(porPaso), D = [...C.despues.get(fijado)].sort(porPaso);
+  const horasAntes = A.reduce((s, id) => s + (C.porId.get(id).horas || 0), 0);
+  caja.replaceChildren(
+    el("h3", null, `${p.id} · ${p.nombre}`),
+    el("p", null, `Esfuerzo propio: ${horasTxt(p.horas)}. ` + (A.length
+      ? `Hacerlo completo, con todo lo que necesita antes, suma ${horasTxt(horasAntes + (p.horas || 0))} en ${plural(A.length + 1, "proyecto", "proyectos")}.`
+      : "No necesita otro proyecto: es un punto de partida.")),
+    el("h4", null, "Antes hay que hacer"),
+    A.length ? el("div", {class:"chips"}, A.map(id => chip(id))) : el("p", {class:"vacio"}, "Nada."),
+    el("h4", null, "Después desbloquea"),
+    D.length ? el("div", {class:"chips"}, D.map(id => chip(id))) : el("p", {class:"vacio"}, "Nada depende de este proyecto."),
+    el("div", {class:"acciones-info"},
+      el("button", {class:"boton", type:"button", onclick:() => abrir(fijado)}, "Ver ficha completa"),
+      el("button", {class:"boton suave", type:"button", onclick:() => elegirNodo(null)}, "Quitar selección")));
+}
+
+function pintarCamino(){
+  if (!M || $("vista-camino").hidden) return;
+  const C = M.camino, ventana = $("camino-ventana"), lienzo = $("camino");
+  if (fijado && !C.porId.has(fijado)) fijado = null;
+  medirFiltros();
+
+  const visibles = C.aristas.filter(e => verRedundantes || !e.redundante);
+  const nRedundantes = C.aristas.filter(e => e.redundante).length;
+  const nConectados = C.porId.size - C.sueltos.length;
+  $("camino-nota").textContent = C.aristas.length
+    ? `${plural(nConectados, "proyecto", "proyectos")} unidos por ${plural(C.aristas.length - nRedundantes, "vínculo", "vínculos")}, en ${plural(C.columnas.length, "paso", "pasos")}. ` +
+      enExcel("Sale de la columna «Depende de» de la hoja Proyectos: si la cambias en el Excel, el camino cambia.", "Sale de las dependencias entre proyectos: cada vínculo indica qué se necesita antes.")
+    : enExcel("Ningún proyecto tiene requisitos en la columna «Depende de» de la hoja Proyectos.", "Ningún proyecto tiene requisitos.");
+  $("ver-redundantes").parentNode.hidden = !nRedundantes;
+  $("ver-redundantes").checked = verRedundantes;
+  $("ver-redundantes-texto").textContent = `Mostrar también los ${nRedundantes} vínculos redundantes (si A → B → C, también A → C)`;
+  $("camino-leyenda").replaceChildren(
+    ...CUADRANTES.map(c => el("span", null, el("i", {style:`background:${colorDe(c.q)}`}), c.nombre)),
+    el("span", null, el("i", {class:"muestra"}), "Contorno continuo: viene antes del elegido"),
+    el("span", null, el("i", {class:"muestra punteada"}), "Punteado: viene después"),
+    el("span", null, el("i", {class:"muestra gruesa"}), "Grueso: el elegido"));
+
+  const alReves = C.olaAlReves;
+  $("camino-avisos").hidden = !alReves.length;
+  $("camino-avisos").replaceChildren(...(alReves.length ? [el("b", null, "Ojo con el orden de las olas:"),
+    el("ul", null, alReves.map(e => el("li", null, `${e.a} está en ${C.porId.get(e.a).ola}, pero necesita a ${e.de}, que está en ${C.porId.get(e.de).ola}.`)))] : []));
+
+  /* geometría */
+  const columnas = C.columnas, n = columnas.length, disp = ventana.clientWidth;
+  anchoCamino = disp;
+  if (!n){
+    lienzo.style.width = lienzo.style.height = "";
+    lienzo.replaceChildren(el("p", {class:"vacio", style:"padding:16px"}, "Todavía no hay vínculos que dibujar."));
+    refCamino = null;
+  } else {
+    const nodoAlto = 46, paso = 54, tope = 58;
+    const nodoAncho = Math.max(200, Math.min(250, Math.floor((disp - 24 - (n - 1) * 90) / n)));
+    const hueco = n > 1 ? Math.min(240, Math.max(90, (disp - 24 - n * nodoAncho) / (n - 1))) : 0;
+    const total = 24 + n * nodoAncho + (n - 1) * hueco;
+    const filas = Math.max(...columnas.map(c => c.length));
+    const alto = tope + filas * paso + 8;
+    const lugar = new Map();
+    columnas.forEach((col, k) => col.forEach((id, i) =>
+      lugar.set(id, {x:12 + k * (nodoAncho + hueco), y:tope + (filas - col.length) * paso / 2 + i * paso})));
+
+    lienzo.style.width = `${total}px`;
+    lienzo.style.height = `${alto}px`;
+    const svg = sv("svg", {width:total, height:alto, viewBox:`0 0 ${total} ${alto}`, "aria-hidden":"true"});
+    const vinculos = [];
+    for (const e of visibles){
+      const a = lugar.get(e.de), b = lugar.get(e.a);
+      if (!a || !b) continue;
+      const x1 = a.x + nodoAncho, y1 = a.y + nodoAlto / 2, x2 = b.x, y2 = b.y + nodoAlto / 2;
+      const dx = Math.max(40, Math.abs(x2 - x1) * .5);
+      const fuera = !pasa(C.porId.get(e.de)) || !pasa(C.porId.get(e.a));
+      const g = sv("g", {class:`vinculo${e.redundante ? " redundante" : ""}${e.ciclo ? " ciclo" : ""}${fuera ? " fuera" : ""}`},
+        sv("path", {class:"linea", d:`M${x1} ${y1} C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`}),
+        sv("path", {class:"punta", d:`M${x2} ${y2} l-8 -4.5 v9 z`}));
+      svg.append(g);
+      vinculos.push({g, e});
+    }
+
+    const titulos = columnas.map((col, k) => {
+      const horas = col.reduce((s, id) => s + (C.porId.get(id).horas || 0), 0);
+      return el("div", {class:"c-titulo", style:`left:${lugar.get(col[0]).x}px;width:${nodoAncho}px`},
+        el("b", null, k === 0 ? "Punto de partida" : `Paso ${k + 1}`),
+        `${k === 0 ? "no dependen de otro" : `necesitan algo del paso ${k}`} · ${col.length} · ${horasTxt(horas)}`);
+    });
+    const nodos = new Map();
+    for (const [id, l] of lugar){
+      const p = C.porId.get(id);
+      const b = crearNodo(p, `left:${l.x}px;top:${l.y}px;width:${nodoAncho}px;height:${nodoAlto}px`);
+      if (!pasa(p)) b.classList.add("fuera");
+      nodos.set(id, b);
+    }
+    lienzo.replaceChildren(svg, ...titulos, ...nodos.values());
+    refCamino = {nodos, vinculos, svg};
+    for (const [id, b] of nodos){
+      b.addEventListener("pointerenter", () => { if (!fijado) resaltarCamino(id); });
+      b.addEventListener("pointerleave", () => { if (!fijado) resaltarCamino(null); });
+      b.addEventListener("focus", () => { if (!fijado) resaltarCamino(id); });
+      b.addEventListener("blur", () => { if (!fijado) resaltarCamino(null); });
+      b.addEventListener("click", () => elegirNodo(fijado === id ? null : id));
+    }
+    resaltarCamino(fijado);
+  }
+
+  /* proyectos sin vínculos */
+  const sueltos = C.sueltos;
+  $("camino-sueltos").replaceChildren(...(sueltos.length ? [
+    el("h3", null, "Sin vínculos"),
+    el("p", {class:"nota"}, "No dependen de ningún proyecto ni otro depende de ellos: se pueden hacer cuando convenga."),
+    el("div", {class:"lista"}, sueltos.map(p => {
+      const b = crearNodo(p);
+      b.classList.add("suelto");
+      if (!pasa(p)) b.classList.add("fuera");
+      b.addEventListener("click", () => abrir(p.id));
+      return b;
+    }))] : []));
+  pintarInfoCamino();
+}
+
+/* ---------- detalle ---------- */
+function abrir(id){
+  const p = M.proyectos.find(x => x.id === id);
+  if (!p) return;
+  const dlg = $("detalle");
+  const cuad = CUADRANTES.find(c => c.q === p.q);
+  const dato = (titulo, contenido) => contenido ? [el("dt", null, titulo), el("dd", null, contenido)] : [];
+  const depende = p.depende.map(d => {
+    const o = M.proyectos.find(x => x.id === d);
+    return o ? el("button", {class:"enlace", type:"button", onclick:() => abrir(o.id)}, `${o.id} ${o.nombre}`) : el("span", null, d + " ");
+  });
+  const desbloquea = (M.camino.abre.get(p.id) || []).map(d => {
+    const o = M.camino.porId.get(d);
+    return el("button", {class:"enlace", type:"button", onclick:() => abrir(o.id)}, `${o.id} ${o.nombre}`);
+  });
+  const d = p.det;
+  const narrativo = (clase, titulo, cuerpo) => cuerpo ? el("section", {class:`nar ${clase}`}, el("h3", null, titulo), el("p", null, cuerpo)) : null;
+  const kpis = p.kpi.split(";").map(s => s.trim()).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
+  const familia = M.familias.find(f => f.nombre === p.familia);
+  dlg.replaceChildren(el("div", {class:"detalle", style:`--c:${colorDe(p.q)}`},
+    el("div", {class:"arriba"}, el("span", null, [p.id, cuad?.nombre || "Sin clasificar", p.sello].filter(Boolean).join(" · ")),
+      el("button", {class:"boton suave", type:"button", onclick:() => dlg.close()}, "Cerrar")),
+    el("h2", null, p.nombre),
+    p.claves.length ? el("div", {class:"claves", style:`--t:var(--${p.q || "postergar"}-t)`}, p.claves.map(c => el("span", null, c))) : null,
+    p.resumen ? el("p", {class:"lead"}, p.resumen) : null,
+    el("div", {class:"cifras"},
+      el("div", null, el("strong", null, pct(p.valor)), "de valor"),
+      el("div", null, el("strong", null, horasTxt(p.horas)), "HH Recalculadas"),
+      p.valor !== null && p.horas ? el("div", null, el("strong", null, (p.valor * 1000 / p.horas).toLocaleString("es-CL", {maximumFractionDigits:1})), "puntos de valor por 10 HH") : null),
+    d ? [narrativo("que", "De qué se trata", d.que), narrativo("problema", "Problema que resuelve", d.problema),
+         narrativo("para", "Para qué lo hacemos", d.paraque), narrativo("ganamos", "Qué ganamos", d.ganamos)]
+      : el("p", {class:"falta-detalle"}, enExcel("Este proyecto aún no tiene texto de detalle. Agrégalo en la hoja «Detalle de proyectos» del Excel.", "Este proyecto aún no tiene texto de detalle.")),
+    (kpis.length || d?.kpi) ? el("section", {class:"nar kpi"}, el("h3", null, "KPI al que le pegamos"),
+      kpis.length ? el("ul", null, kpis.map(k => el("li", null, k))) : null,
+      d?.kpi ? el("p", null, el("b", null, "Cómo lo mueve: "), d.kpi) : null) : null,
+    p.hh ? seccionHH(p) : null,
+    p.puntajes ? [el("h3", {class:"sec"}, "Cuánto le pega a cada eje"),
+      M.ejes.map((e, i) => {
+        const n = Math.max(0, Math.min(3, p.puntajes[e.id] || 0));
+        return el("div", {class:"fila-eje", style:`--t:var(--ej${(i % 3) + 1})`},
+          el("div", {class:"nom"}, el("span", null, e.nombre), p.principal.includes(e.id) ? el("em", null, "eje principal") : null),
+          el("div", {class:"pt"}, el("span", {class:"escala", role:"img", "aria-label":`${decimal(n)} de 3`}, el("i", {style:`width:${n / 3 * 100}%`})),
+            el("span", null, el("b", null, decimal(n)), ` de 3 · ${nivelDe(n)}`)));
+      }),
+      el("p", {class:"leyenda-eje"}, "0 = no aporta · 1 = indirecto · 2 = relevante · 3 = directo y principal")] : null,
+    el("h3", {class:"sec"}, "Dónde encaja"),
+    el("dl", null,
+      p.familia ? [el("dt", null, "Familia"), el("dd", null, p.familia, familia?.agrupa ? el("div", {class:"sub"}, familia.agrupa) : null)] : [],
+      depende.length ? [el("dt", null, "Depende de"), el("dd", null, depende)] : [],
+      desbloquea.length ? [el("dt", null, "Desbloquea"), el("dd", null, desbloquea)] : [],
+      dato("Ola sugerida", p.ola), dato("Plazo según los documentos", p.plazo),
+      dato("Origen", p.origen), dato("Fuente", p.fuente), dato("Cuadrante en el documento de Innovación", p.doc))));
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+$("detalle").addEventListener("click", e => { if (e.target === $("detalle")) $("detalle").close(); });
+
+/* ---------- HH Recalculadas: tareas, sección del detalle y pestaña ---------- */
+function listaTareas(h){
+  const tramos = [...new Set(h.tareas.map(t => t.tramo))].sort((a, b) => (a ?? 99) - (b ?? 99));
+  return tramos.map(g => {
+    const ts = h.tareas.filter(t => t.tramo === g);
+    return el("div", {class:"tramo"},
+      el("h4", null, `${g === null ? "Sin tramo" : `Tramo ${g}`} · ${hhTxt(ts.reduce((s, t) => s + t.hh, 0))}`),
+      el("ul", {class:"tareas"}, ts.map(t => el("li", {class:t.tipo},
+        el("span", {class:"cod"}, t.cod),
+        el("div", null,
+          el("span", {class:"tarea"}, t.tarea, t.tipo === "reserva" ? el("em", {title:"Margen dentro del alcance: solo se usa si hace falta"}, "reserva") : null),
+          t.criterio ? el("span", {class:"criterio"}, el("b", null, "Criterio de aceptación: "), t.criterio) : null),
+        el("span", {class:"hhs"}, hhTxt(t.hh))))));
+  });
+}
+
+function seccionHH(p){
+  const h = p.hh;
+  const dato = (titulo, contenido) => contenido ? [el("dt", null, titulo), el("dd", null, contenido)] : [];
+  const dosTramos = h.t2 > 0;
+  return [
+    el("h3", {class:"sec"}, "De dónde salen las HH Recalculadas"),
+    el("div", {class:"cifras hh"},
+      el("div", null, el("strong", null, hhTxt(h.total)), "en total"),
+      el("div", null, el("strong", null, hhTxt(h.trabajo)), "de trabajo"),
+      el("div", null, el("strong", null, hhTxt(h.reserva)), "de reserva"),
+      dosTramos ? [el("div", null, el("strong", null, hhTxt(h.t1)), "tramo 1"), el("div", null, el("strong", null, hhTxt(h.t2)), "tramo 2")] : null,
+      h.rec > 0 ? el("div", null, el("strong", null, hhTxt(h.rec)), "al mes si el proyecto está activo") : null),
+    el("p", {class:"sub"}, dosTramos
+      ? `Se hace en dos tramos: el primero entrega el primer resultado (${hhTxt(h.t1)}) y el segundo continúa la versión inicial (${hhTxt(h.t2)}). La reserva es margen dentro del alcance: solo se usa si hace falta.`
+      : `Se hace en una sola entrega (${hhTxt(h.t1 || h.total)}). La reserva es margen dentro del alcance: solo se usa si hace falta.`),
+    el("dl", null,
+      dato("Condición", h.cond),
+      dato("Primer entregable (tramo 1)", h.entregable),
+      dato("Versión inicial incluida en las HH", h.incluye),
+      dato("Condiciones y exclusiones", h.exclusiones),
+      dato("Dependencias y reutilización", h.dependencias)),
+    h.tareas.length ? [el("h3", {class:"sec"}, `Tareas (${h.tareas.length})`), listaTareas(h)] : null];
+}
+
+let ordenHH = "ola";
+let listaHH = [];
+const abiertosHH = new Set();
+
+function pintarHHTabla(){
+  const nOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : 99; };
+  const orden = {id:(a, b) => ordenId(a.id, b.id), hh:(a, b) => b.hh.total - a.hh.total || ordenId(a.id, b.id),
+    ola:(a, b) => nOla(a.ola || "Sin ola") - nOla(b.ola || "Sin ola") || ordenId(a.id, b.id)}[ordenHH];
+  const lista = [...listaHH].sort(orden);
+  const maxHH = Math.max(1, ...lista.map(p => p.hh.total));
+  const cab = (t, num, ayuda) => el("th", {class:num ? "num" : null, title:ayuda || null}, t);
+  const filas = [];
+  for (const p of lista){
+    const h = p.hh, abierto = abiertosHH.has(p.id) && h.tareas.length > 0;
+    filas.push(el("tr", null,
+      el("td", null, h.tareas.length ? el("button", {class:"alterna", type:"button", "aria-expanded":String(abierto),
+        "aria-label":`${abierto ? "Ocultar" : "Ver"} las tareas de ${p.id}`,
+        onclick:() => { if (abierto) abiertosHH.delete(p.id); else abiertosHH.add(p.id); pintarHHTabla(); }}, abierto ? "▾" : "▸") : null),
+      el("td", null, el("b", null, p.id)),
+      el("td", {class:"nom"}, el("button", {class:"enlace", type:"button", onclick:() => abrir(p.id)}, p.nombre),
+        h.cond ? el("div", {class:"sub"}, h.cond) : null),
+      el("td", null, p.ola),
+      el("td", {class:"num"}, el("b", null, numHH(h.total)), el("span", {class:"barra", style:`--c:${colorDe(p.q)}`}, el("i", {style:`width:${h.total / maxHH * 100}%`}))),
+      el("td", {class:"num"}, numHH(h.trabajo)), el("td", {class:"num"}, numHH(h.reserva)),
+      el("td", {class:"num"}, numHH(h.t1)), el("td", {class:"num"}, numHH(h.t2)),
+      el("td", {class:"num"}, h.rec > 0 ? numHH(h.rec) : "—")));
+    if (abierto) filas.push(el("tr", {class:"fila-tareas"}, el("td", {colspan:"10"}, listaTareas(h))));
+  }
+  filas.push(el("tr", {class:"total"}, el("td"), el("td"), el("td", {class:"nom"}, `Total · ${plural(lista.length, "proyecto", "proyectos")}`), el("td"),
+    ...["total", "trabajo", "reserva", "t1", "t2"].map(k => el("td", {class:"num"}, numHH(sumaHH(lista, k)))),
+    el("td", {class:"num"}, "—")));
+  $("hh-tabla").replaceChildren(el("table", null,
+    el("thead", null, el("tr", null, el("th"), cab("ID"), cab("Proyecto"), cab("Ola"), cab("HH total", true, "Trabajo + reserva"),
+      cab("Trabajo", true, "Esfuerzo previsto"), cab("Reserva", true, "Margen dentro del alcance, solo se usa si hace falta"),
+      cab("Tramo 1", true, "Primer entregable, con su reserva"), cab("Tramo 2", true, "Continúa la versión inicial"),
+      cab("HH/mes", true, "Operación recurrente por mes, solo si el proyecto está activo. No se suma entre proyectos."))),
+    el("tbody", null, filas)));
+}
+
+function pintarHH(){
+  if (!M || !M.hayHH || $("vista-hh").hidden) return;
+  const todos = M.proyectos.filter(pasa);
+  listaHH = todos.filter(p => p.hh);
+  const cap = M.hhCap, capProy = cap.proyectos > 0 ? cap.proyectos : null;
+  const meses = hh => numHH(hh / capProy);
+  const hay = listaHH.length > 0;
+  for (const id of ["hh-sec-olas", "hh-sec-proyectos"]) $(id).hidden = !hay;
+  $("hh-sec-leer").hidden = !M.hhCriterios.length;
+  $("hh-nota").textContent = "Es el esfuerzo con que se mide cada proyecto en el plano y los cuadrantes: HH del proveedor trabajando con IA, sumando las tareas de cada proyecto. Son estimaciones preliminares por juicio técnico, no horas medidas, y no incluyen costos externos (nube, licencias, WhatsApp, modelos de IA, etc.). " +
+    "Incluyen alternativas y pilotos condicionados, así que la suma no es una cotización ni el compromiso de hacerlo todo. " +
+    enExcel("Los totales suman solo los proyectos que estás mirando (según el filtro Visible y los demás filtros).", "Los totales suman solo los proyectos que estás mirando (según los filtros).");
+
+  const cifra = (valor, etiqueta) => el("div", {class:"hh-cifra"}, el("strong", null, valor), el("span", null, etiqueta));
+  const total = sumaHH(listaHH);
+  $("hh-cifras").replaceChildren(...(hay ? [
+    cifra(numHH(listaHH.length), todos.length === M.proyectos.length ? "proyectos" : `proyectos de ${M.proyectos.length}`),
+    cifra(hhTxt(total), "HH Recalculadas en total"),
+    cifra(hhTxt(sumaHH(listaHH, "trabajo")), "de trabajo"),
+    cifra(hhTxt(sumaHH(listaHH, "reserva")), "de reserva (margen dentro del alcance)"),
+    cifra(hhTxt(sumaHH(listaHH, "t1")), "tramo 1: primer entregable"),
+    cifra(hhTxt(sumaHH(listaHH, "t2")), "tramo 2: continuación"),
+    capProy ? cifra(`≈ ${meses(total)}`, `meses de la capacidad mensual (${hhTxt(capProy)})`) : null].filter(Boolean)
+    : [el("p", {class:"vacio"}, "Ningún proyecto de los que estás mirando tiene HH Recalculadas.")]));
+
+  const caja = $("hh-capacidad");
+  caja.hidden = !(capProy && hay);
+  if (!caja.hidden){
+    const resta = [cap.coord !== null && `${hhTxt(cap.coord)} de coordinación general`, cap.soporte !== null && `${hhTxt(cap.soporte)} de soporte general`].filter(Boolean);
+    caja.replaceChildren(
+      el("div", null, el("b", null, `Capacidad mensual para proyectos: ${hhTxt(capProy)}. `),
+        cap.bolsa !== null ? `Sale de una bolsa mensual de ${hhTxt(cap.bolsa)}${resta.length ? `, menos ${resta.join(" y ")}` : ""}. ` : "",
+        cap.meta > 0 ? `Con la meta de ${numHH(cap.meta)} entregables por mes, quedan ${hhTxt(cap.porEntrega ?? capProy / cap.meta)} por entregable.` : ""),
+      el("div", {class:"sub"}, "Los meses son solo una referencia (HH ÷ capacidad): la capacidad aún no descuenta la operación recurrente de los proyectos activos, y las dependencias y decisiones pueden alargar el calendario sin consumir HH."));
+  }
+
+  /* por ola */
+  const porOla = new Map();
+  for (const p of listaHH){ const k = p.ola || "Sin ola"; (porOla.get(k) || porOla.set(k, []).get(k)).push(p); }
+  const nOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : 99; };
+  const claves = [...porOla.keys()].sort((a, b) => nOla(a) - nOla(b) || a.localeCompare(b, "es"));
+  const celda = n => el("td", {class:"num"}, numHH(n));
+  const cab = (t, num) => el("th", {class:num ? "num" : null}, t);
+  $("hh-olas").replaceChildren(hay ? el("table", null,
+    el("thead", null, el("tr", null, cab("Ola"), cab("Proyectos", true), cab("HH total", true), cab("Tramo 1", true), cab("Tramo 2", true), capProy ? cab("Meses aprox.", true) : null)),
+    el("tbody", null,
+      claves.map(k => {
+        const l = porOla.get(k), info = M.olas.get(norma(k));
+        return el("tr", null, el("td", null, info ? `${k}: ${info.titulo}` : k, info?.fechas ? el("div", {class:"sub"}, info.fechas) : null),
+          celda(l.length), celda(sumaHH(l)), celda(sumaHH(l, "t1")), celda(sumaHH(l, "t2")), capProy ? el("td", {class:"num"}, meses(sumaHH(l))) : null);
+      }),
+      el("tr", {class:"total"}, el("td", null, "Total"), celda(listaHH.length), celda(total), celda(sumaHH(listaHH, "t1")), celda(sumaHH(listaHH, "t2")),
+        capProy ? el("td", {class:"num"}, meses(total)) : null)))
+    : "");
+
+  pintarHHTabla();
+  $("hh-leer").replaceChildren(...M.hhCriterios.map(([t, x]) => el("div", null, el("b", null, t), x)));
+}
+$("hh-orden").addEventListener("change", e => { ordenHH = e.target.value; pintarHHTabla(); });
+$("hh-abrir-todas").addEventListener("click", () => { for (const p of listaHH) abiertosHH.add(p.id); pintarHHTabla(); });
+$("hh-cerrar-todas").addEventListener("click", () => { abiertosHH.clear(); pintarHHTabla(); });
+
+/* ---------- filtros ---------- */
+function opciones(select, primera, lista){
+  const antes = select.value;
+  select.replaceChildren(el("option", {value:""}, primera), ...lista.map(([v, t]) => el("option", {value:v}, t)));
+  select.value = lista.some(([v]) => v === antes) ? antes : "";
+}
+function pintarFiltrado(){
+  const hay = Object.values(filtro).some(Boolean);
+  $("limpiar").hidden = !hay;
+  $("coinciden").textContent = hay ? `${M.proyectos.filter(pasa).length} de ${M.proyectos.length} proyectos` : "";
+  pintarContexto(); pintarMapa(); pintarPlano(); pintarOlas(); pintarCamino(); pintarHH();
+}
+function pintarTodo(){
+  const unicos = k => [...new Set(M.proyectos.map(p => p[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es", {numeric:true}));
+  opciones($("f-familia"), "Todas las familias", M.familias.filter(f => M.proyectos.some(p => p.familia === f.nombre)).map(f => [f.nombre, f.nombre]));
+  opciones($("f-eje"), "Todos los ejes (eje principal)", M.ejes.map(e => [e.id, e.nombre]));
+  opciones($("f-ola"), "Todas las olas", unicos("ola").map(v => [v, v]));
+  opciones($("f-origen"), "Todos los orígenes", unicos("origen").map(v => [v, `${v} (${M.proyectos.filter(p => p.origen === v).length})`]));
+  filtro.familia = $("f-familia").value; filtro.eje = $("f-eje").value; filtro.ola = $("f-ola").value; filtro.origen = $("f-origen").value;
+  /* filtro «Visible»: solo aparece si el Excel tiene esa columna */
+  const selVisible = $("f-visible");
+  selVisible.hidden = !MT.hayVisible;
+  if (MT.hayVisible){
+    const nSi = MT.proyectos.filter(p => p.visible).length, nNo = MT.proyectos.length - nSi;
+    selVisible.replaceChildren(...[["si", `Visibles (${nSi})`], ["no", `No visibles (${nNo})`], ["todos", `Todos (${MT.proyectos.length})`]]
+      .map(([v, t]) => el("option", {value:v}, t)));
+    selVisible.value = modoVisible;
+  }
+  $("resumen").textContent = M.proyectos.length
+    ? `${plural(M.proyectos.length, "proyecto", "proyectos")} · ${horasTxt(suma(M.proyectos))} Recalculadas · ` +
+      CUADRANTES.map(c => `${M.proyectos.filter(p => p.q === c.q).length} en ${c.nombre.toLowerCase()}`).join(", ")
+    : (MODO_WEB ? "No hay proyectos para mostrar."
+      : modoVisible === "si" ? "No hay proyectos visibles: marca «Sí» en la columna Visible del Excel o elige «Todos» en el filtro Visible."
+                            : "No hay proyectos marcados «No» en la columna Visible.");
+  pintarFiltrado(); pintarEjes(); pintarFamilias();
+}
+for (const [id, k, evento] of [["buscar","texto","input"], ["f-familia","familia","change"], ["f-eje","eje","change"], ["f-ola","ola","change"], ["f-origen","origen","change"]])
+  $(id).addEventListener(evento, e => { filtro[k] = e.target.value; pintarFiltrado(); });
+$("f-visible").addEventListener("change", e => {
+  modoVisible = e.target.value;
+  M = vista(MT, modoVisible);
+  pintarAvisos();
+  pintarTodo();
+});
+$("limpiar").addEventListener("click", () => {
+  for (const id of ["buscar","f-familia","f-eje","f-ola","f-origen"]) $(id).value = "";
+  Object.assign(filtro, {texto:"", familia:"", eje:"", ola:"", origen:""});
+  pintarFiltrado();
+});
+for (const [id, valor] of [["ver-claves", false], ["ver-resumen", true]])
+  $(id).addEventListener("click", () => {
+    verResumen = valor;
+    $("ver-claves").setAttribute("aria-pressed", String(!valor));
+    $("ver-resumen").setAttribute("aria-pressed", String(valor));
+    pintarMapa();
+  });
+
+/* ---------- carga y actualización ---------- */
+const porServidor = location.protocol.startsWith("http");
+const hora = d => d.toLocaleTimeString("es-CL", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+const fecha = d => d.toLocaleString("es-CL", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+
+function avisar(titulo, lista){
+  const a = $("aviso");
+  a.hidden = !titulo;
+  a.replaceChildren(...(titulo ? [el("b", null, titulo), lista?.length ? el("ul", null, lista.map(t => el("li", null, t))) : ""] : []));
+}
+
+async function mostrar(buffer, guardado, nombre){ mostrarHojas(await leerXlsx(buffer), guardado, nombre); }
+function mostrarHojas(hojas, guardado, nombre){
+  const modelo = construirModelo(hojas);
+  MT = modelo;
+  M = vista(MT, modoVisible);
+  $("carga").hidden = true;
+  $("contenido").hidden = false;
+  $("actualizar").hidden = MODO_WEB;
+  $("actualizar").textContent = porServidor && !nombre ? "Actualizar" : "Cargar de nuevo";
+  $("estado").replaceChildren(
+    el("div", null, MODO_WEB ? `Actualizado el ${fecha(guardado)}` : guardado ? `Excel guardado el ${fecha(guardado)}` : "Excel cargado"),
+    el("div", null, MODO_WEB ? "Vista de solo lectura" : nombre ? `Archivo elegido: ${nombre}` : `Leído a las ${hora(new Date())}`));
+  pintarAvisos();
+  pintarTodo();
+  mostrarVista(vistaActual, false);
+}
+/* los avisos son para quien mantiene el Excel: en la versión web no se muestran */
+const pintarAvisos = () => MODO_WEB ? avisar("") : avisar(M.avisos.length ? "Revisa estos datos en el Excel:" : "", M.avisos);
+
+async function leerDelServidor(){
+  const boton = $("actualizar");
+  boton.disabled = true;
+  $("contenido").classList.add("cargando");
+  try{
+    const r = await fetch("datos.xlsx", {cache:"no-store"});
+    if (r.status === 404) throw new Error("No encuentro TPI_portafolio_proyectos_tecnologicos.xlsx en la carpeta Estrategia.");
+    if (!r.ok) throw new Error("El Excel está ocupado. Espera a que termine de guardar y vuelve a pulsar Actualizar.");
+    const guardado = r.headers.get("Last-Modified");
+    await mostrar(await r.arrayBuffer(), guardado ? new Date(guardado) : null, null);
+  }catch(error){
+    const sinServidor = error instanceof TypeError;
+    avisar(sinServidor ? "Se cerró la ventana que entrega los datos. Vuelve a abrir «Abrir landing TPI.bat»." : error.message);
+    if (!M){ $("carga").hidden = false; $("resumen").textContent = "Aún no hay datos."; }
+  }finally{
+    boton.disabled = false;
+    $("contenido").classList.remove("cargando");
+  }
+}
+
+async function leerArchivo(archivo){
+  if (!archivo || MODO_WEB) return;
+  try{ await mostrar(await archivo.arrayBuffer(), new Date(archivo.lastModified), archivo.name); }
+  catch(error){ avisar(error.message); }
+}
+
+$("actualizar").addEventListener("click", () => {
+  if (porServidor && $("actualizar").textContent === "Actualizar") leerDelServidor();
+  else $("archivo").click();
+});
+$("elegir").addEventListener("click", () => $("archivo").click());
+$("archivo").addEventListener("change", e => { leerArchivo(e.target.files[0]); e.target.value = ""; });
+document.addEventListener("dragover", e => { e.preventDefault(); if (!MODO_WEB) document.body.classList.add("arrastrando"); });
+document.addEventListener("dragleave", () => document.body.classList.remove("arrastrando"));
+document.addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("arrastrando"); leerArchivo(e.dataTransfer.files[0]); });
+
+let espera = null, anchoAnterior = innerWidth;
+addEventListener("resize", () => {
+  clearTimeout(espera);
+  espera = setTimeout(() => { if (M && innerWidth !== anchoAnterior){ anchoAnterior = innerWidth; pintarPlano(); pintarCamino(); } }, 150);
+});
+
+/* ---------- pestañas ---------- */
+const VISTAS = ["mapa", "camino", "hh"];
+const vistaDeLaDireccion = () => ({"#camino":"camino", "#hh":"hh"})[location.hash] || "mapa";
+let vistaActual = vistaDeLaDireccion();   /* la que se pidió; si falta la hoja de HH, se muestra «mapa» */
+const hayVista = nombre => nombre !== "hh" || Boolean(M && M.hayHH);
+function mostrarVista(nombre, guardarEnDireccion){
+  vistaActual = nombre;
+  const real = hayVista(nombre) ? nombre : "mapa";
+  $("tab-hh").hidden = !hayVista("hh");
+  for (const v of VISTAS){
+    $("vista-" + v).hidden = v !== real;
+    $("tab-" + v).setAttribute("aria-selected", String(v === real));
+    $("tab-" + v).tabIndex = v === real ? 0 : -1;
+  }
+  document.querySelector(".segmento").hidden = real !== "mapa";
+  if (guardarEnDireccion) history.replaceState(null, "", real === "mapa" ? location.pathname + location.search : "#" + real);
+  if (M){ if (real === "camino") pintarCamino(); else if (real === "hh") pintarHH(); else pintarPlano(); }
+}
+for (const nombre of VISTAS){
+  $("tab-" + nombre).addEventListener("click", () => mostrarVista(nombre, true));
+  $("tab-" + nombre).addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const posibles = VISTAS.filter(hayVista), i = posibles.indexOf(nombre);
+    const otro = posibles[(i + (e.key === "ArrowRight" ? 1 : posibles.length - 1)) % posibles.length];
+    mostrarVista(otro, true);
+    $("tab-" + otro).focus();
+  });
+}
+$("ver-redundantes").addEventListener("change", e => { verRedundantes = e.target.checked; pintarCamino(); });
+/* la barra de scroll de la página aparece después de dibujar y cambia el ancho disponible */
+if ("ResizeObserver" in window){
+  let cuadro = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(cuadro);
+    cuadro = requestAnimationFrame(() => { if (M && !$("vista-camino").hidden && $("camino-ventana").clientWidth !== anchoCamino) pintarCamino(); });
+  }).observe($("camino-ventana"));
+}
+addEventListener("keydown", e => { if (e.key === "Escape" && fijado && !$("detalle").open && !$("vista-camino").hidden) elegirNodo(null); });
+addEventListener("hashchange", () => mostrarVista(vistaDeLaDireccion(), false));
+mostrarVista(vistaActual, false);
+
+/* versión web: los datos ya vienen dentro de la página; no se pide ni se acepta ningún Excel */
+function arrancarWeb(){
+  document.body.classList.add("web");
+  $("pie-excel").textContent = "Vista de solo lectura del portafolio.";
+  $("nota-olas-mapa").textContent = "Agrupado según la ola sugerida de cada proyecto.";
+  $("nota-olas-hh").textContent = "Suma de los proyectos que estás mirando, agrupados según su ola sugerida. Los meses dividen las HH por la capacidad mensual: son una referencia, no un calendario.";
+  try{ mostrarHojas(DATOS_WEB.hojas, new Date(DATOS_WEB.publicado), null); }
+  catch(error){ $("resumen").textContent = "No se pudo mostrar el portafolio."; }
+}
+if (MODO_WEB) arrancarWeb();
+else if (porServidor) leerDelServidor();
+else { $("carga").hidden = false; $("resumen").textContent = "Aún no hay datos."; }
+</script>
+</body>
+</html>
