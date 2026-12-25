@@ -127,6 +127,7 @@
   .olas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
   .ola{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px}
   .ola h3{font-size:19px}
+  .ola.hecha{border-color:var(--hacer);background:var(--hacer-t)}
   .ola .cifra{font-size:13px;color:var(--tenue);margin:3px 0 10px}
   .linea-p{display:grid;grid-template-columns:10px 34px 1fr auto;gap:8px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--rejilla);padding:7px 0;font-size:13px}
   .linea-p i{width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -901,7 +902,9 @@ const ordenId = (a, b) => a.localeCompare(b, "es", {numeric:true});
 /* lo listo (según la Planilla de avance, o construido fuera del roadmap) no cuenta como trabajo pendiente */
 const claseEstado = t => { const s = norma(t); return s.startsWith("listo") ? "listo" : s.startsWith("en curso") ? "curso" : "pendiente"; };
 const construido = p => claseEstado(p.estado) === "listo" || norma(p.ola) === "ya construido";
-const marcaHecho = p => construido(p) ? el("span", {class:"sello hecho"}, "Listo") : null;
+const YA = "Ya construido";
+const olaDe = p => construido(p) ? YA : p.ola;
+const marcaHecho = p => construido(p) ? el("span", {class:"sello hecho"}, YA) : null;
 
 function calcularCamino(proyectos, avisos){
   const porId = new Map(proyectos.map(p => [p.id, p]));
@@ -1030,7 +1033,7 @@ const filtro = {texto:"", familia:"", eje:"", ola:"", origen:""};
 
 function pasa(p){
   if (filtro.familia && p.familia !== filtro.familia) return false;
-  if (filtro.ola && p.ola !== filtro.ola) return false;
+  if (filtro.ola && olaDe(p) !== filtro.ola) return false;
   if (filtro.origen && p.origen !== filtro.origen) return false;
   if (filtro.eje && !p.principal.includes(filtro.eje)) return false;
   if (filtro.texto){
@@ -1040,6 +1043,9 @@ function pasa(p){
   }
   return true;
 }
+
+/* cuadrantes y plano muestran lo que falta; con el filtro «Ya construido», lo construido */
+const enMapa = p => construido(p) === (filtro.ola === YA);
 
 /* ---------- mapa de cuadrantes ---------- */
 function ficha(p){
@@ -1095,16 +1101,19 @@ function pintarAvance(){
 
 function pintarMapa(){
   const mapa = $("mapa");
-  const pendientes = M.proyectos.filter(p => !construido(p)), listos = M.proyectos.filter(construido);
-  const hallados = Object.values(filtro).some(Boolean) ? listos.filter(pasa).length : 0;
+  const enVista = M.proyectos.filter(enMapa), listos = M.proyectos.filter(construido);
+  const soloListos = filtro.ola === YA;
+  const verListos = valor => { $("f-ola").value = valor; filtro.ola = valor; pintarFiltrado(); };
   $("ya-listos").hidden = !listos.length;
   $("ya-listos").replaceChildren(...(listos.length ? [
-    el("span", null, `Aquí se ve lo que falta. ${listos.length === 1 ? "1 proyecto ya listo no aparece" : `${listos.length} proyectos ya listos no aparecen`} en los cuadrantes ni en el plano${hallados ? ` (${hallados} coinciden con tu filtro)` : ""}.`),
+    el("span", null, soloListos ? "Estás viendo lo ya construido."
+      : `Aquí se ve lo que falta. Hay ${plural(listos.length, "proyecto ya construido", "proyectos ya construidos")}.`),
+    el("button", {class:"boton suave", type:"button", onclick:() => verListos(soloListos ? "" : YA)}, soloListos ? "Volver a lo que falta" : "Ver lo ya construido"),
     M.avance.length ? el("button", {class:"boton suave", type:"button", onclick:() => mostrarVista("avance", true)}, "Ver la planilla de avance") : null].filter(Boolean) : []));
   mapa.replaceChildren(
     el("div", {class:"eje-y"}, `Valor →  (corte ${pct(M.cortes.valor)})`),
     ...CUADRANTES.map(c => {
-      const todos = pendientes.filter(p => p.q === c.q);
+      const todos = enVista.filter(p => p.q === c.q);
       const lista = todos.filter(pasa).sort(porValor);
       const cuenta = lista.length === todos.length ? plural(todos.length, "proyecto", "proyectos") : `${lista.length} de ${todos.length}`;
       return el("div", {class:"cuadrante", "data-q":c.q},
@@ -1115,7 +1124,7 @@ function pintarMapa(){
     }),
     el("div", {class:"eje-x"}, `Esfuerzo en HH Recalculadas →  (corte ${horasTxt(M.cortes.horas)})`));
 
-  const sueltos = pendientes.filter(p => !p.q && pasa(p));
+  const sueltos = enVista.filter(p => !p.q && pasa(p));
   $("sin-clasificar").replaceChildren(...(sueltos.length ? [
     el("p", {class:"nota"}, enExcel("Sin clasificar: completa sus HH, puntajes o cuadrante en el Excel.", "Sin clasificar: faltan sus HH, puntajes o cuadrante.")),
     el("div", {class:"fichas"}, sueltos.map(ficha))] : []));
@@ -1125,7 +1134,7 @@ function pintarMapa(){
 function pintarPlano(){
   if ($("vista-mapa").hidden) return;
   const lienzo = $("lienzo");
-  const datos = M.proyectos.filter(p => p.horas !== null && p.valor !== null && !construido(p));
+  const datos = M.proyectos.filter(p => p.horas !== null && p.valor !== null && enMapa(p));
   $("nota-plano").textContent = `Cada punto es un proyecto; pulsa uno para ver cuál es. Las líneas punteadas son los cortes: ${horasTxt(M.cortes.horas)} y ${pct(M.cortes.valor)} de valor.`;
   $("leyenda").replaceChildren(
     ...CUADRANTES.map(c => el("span", null, el("i", {style:`background:${colorDe(c.q)}`}), c.nombre)),
@@ -1224,8 +1233,8 @@ function pintarPlano(){
 /* ---------- olas ---------- */
 function pintarOlas(){
   const porOla = new Map();
-  for (const p of M.proyectos.filter(p => pasa(p) && !construido(p))){
-    const k = p.ola || "Sin ola";
+  for (const p of M.proyectos.filter(pasa)){
+    const k = olaDe(p) || "Sin ola";
     (porOla.get(k) || porOla.set(k, []).get(k)).push(p);
   }
   const numeroOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : null; };
@@ -1233,14 +1242,15 @@ function pintarOlas(){
     el("i", {style:`--c:${colorDe(p.q)}`}), el("span", {class:"id"}, p.id), el("span", {class:"n"}, p.nombre), el("span", {class:"h"}, horasTxt(p.horas)));
   const claves = [...porOla.keys()];
   const numeradas = claves.filter(k => numeroOla(k) !== null).sort((a, b) => numeroOla(a) - numeroOla(b));
-  $("olas").replaceChildren(...numeradas.map(k => {
+  const aLaVista = [...(porOla.has(YA) ? [YA] : []), ...numeradas];
+  $("olas").replaceChildren(...aLaVista.map(k => {
     const lista = porOla.get(k).sort(porValor), info = M.olas.get(norma(k));
-    return el("div", {class:"ola"},
+    return el("div", {class:k === YA ? "ola hecha" : "ola"},
       el("h3", null, info ? `${k}: ${info.titulo}` : k),
       el("div", {class:"cifra"}, [info?.fechas, plural(lista.length, "proyecto", "proyectos"), horasTxt(suma(lista))].filter(Boolean).join(" · ")),
       lista.map(linea));
   }));
-  $("olas-resto").replaceChildren(...claves.filter(k => numeroOla(k) === null).map(k => {
+  $("olas-resto").replaceChildren(...claves.filter(k => numeroOla(k) === null && k !== YA).map(k => {
     const lista = porOla.get(k).sort(porValor);
     return el("details", {class:"mas"}, el("summary", null, `${k}: ${plural(lista.length, "proyecto", "proyectos")}, ${horasTxt(suma(lista))}`),
       el("div", {class:"ola"}, lista.map(linea)));
@@ -1512,7 +1522,7 @@ function abrir(id){
   const kpis = p.kpi.split(";").map(s => s.trim()).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
   const familia = M.familias.find(f => f.nombre === p.familia);
   dlg.replaceChildren(el("div", {class:"detalle", style:`--c:${colorDe(p.q)}`},
-    el("div", {class:"arriba"}, el("span", null, [p.id, cuad?.nombre || "Sin clasificar", p.sello, construido(p) ? "Listo" : ""].filter(Boolean).join(" · ")),
+    el("div", {class:"arriba"}, el("span", null, [p.id, cuad?.nombre || "Sin clasificar", p.sello, construido(p) ? "Ya construido" : ""].filter(Boolean).join(" · ")),
       el("button", {class:"boton suave", type:"button", onclick:() => dlg.close()}, "Cerrar")),
     el("h2", null, p.nombre),
     p.claves.length ? el("div", {class:"claves", style:`--t:var(--${p.q || "postergar"}-t)`}, p.claves.map(c => el("span", null, c))) : null,
@@ -1596,7 +1606,7 @@ const abiertosHH = new Set();
 function pintarHHTabla(){
   const nOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : 99; };
   const orden = {id:(a, b) => ordenId(a.id, b.id), hh:(a, b) => b.hh.total - a.hh.total || ordenId(a.id, b.id),
-    ola:(a, b) => nOla(a.ola || "Sin ola") - nOla(b.ola || "Sin ola") || ordenId(a.id, b.id)}[ordenHH];
+    ola:(a, b) => nOla(olaDe(a) || "Sin ola") - nOla(olaDe(b) || "Sin ola") || ordenId(a.id, b.id)}[ordenHH];
   const lista = [...listaHH].sort(orden);
   const maxHH = Math.max(1, ...lista.map(p => p.hh.total));
   const cab = (t, num, ayuda) => el("th", {class:num ? "num" : null, title:ayuda || null}, t);
@@ -1610,7 +1620,7 @@ function pintarHHTabla(){
       el("td", null, el("b", null, p.id)),
       el("td", {class:"nom"}, el("button", {class:"enlace", type:"button", onclick:() => abrir(p.id)}, p.nombre),
         h.cond ? el("div", {class:"sub"}, h.cond) : null),
-      el("td", null, p.ola),
+      el("td", null, olaDe(p)),
       el("td", {class:"num"}, el("b", null, numHH(h.total)), el("span", {class:"barra", style:`--c:${colorDe(p.q)}`}, el("i", {style:`width:${h.total / maxHH * 100}%`}))),
       el("td", {class:"num"}, numHH(h.trabajo)), el("td", {class:"num"}, numHH(h.reserva)),
       el("td", {class:"num"}, numHH(h.t1)), el("td", {class:"num"}, numHH(h.t2)),
@@ -1651,7 +1661,7 @@ function pintarHH(){
     cifra(hhTxt(sumaHH(listaHH, "reserva")), "de reserva (margen dentro del alcance)"),
     cifra(hhTxt(sumaHH(listaHH, "t1")), "tramo 1: primer entregable"),
     cifra(hhTxt(sumaHH(listaHH, "t2")), "tramo 2: continuación"),
-    capProy ? cifra(`≈ ${meses(pendiente)}`, `meses de la capacidad mensual (${hhTxt(capProy)})${pendiente < total ? ", sin lo ya listo" : ""}`) : null].filter(Boolean)
+    capProy ? cifra(`≈ ${meses(pendiente)}`, `meses de la capacidad mensual (${hhTxt(capProy)})${pendiente < total ? ", sin lo ya construido" : ""}`) : null].filter(Boolean)
     : [el("p", {class:"vacio"}, "Ningún proyecto de los que estás mirando tiene HH Recalculadas.")]));
 
   const caja = $("hh-capacidad");
@@ -1667,7 +1677,7 @@ function pintarHH(){
 
   /* por ola */
   const porOla = new Map();
-  for (const p of listaHH){ const k = p.ola || "Sin ola"; (porOla.get(k) || porOla.set(k, []).get(k)).push(p); }
+  for (const p of listaHH){ const k = olaDe(p) || "Sin ola"; (porOla.get(k) || porOla.set(k, []).get(k)).push(p); }
   const nOla = k => { const m = /^ola\s*(\d+)/i.exec(k); return m ? Number(m[1]) : 99; };
   const claves = [...porOla.keys()].sort((a, b) => nOla(a) - nOla(b) || a.localeCompare(b, "es"));
   const celda = n => el("td", {class:"num"}, numHH(n));
@@ -1707,7 +1717,7 @@ function pintarTodo(){
   const unicos = k => [...new Set(M.proyectos.map(p => p[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es", {numeric:true}));
   opciones($("f-familia"), "Todas las familias", M.familias.filter(f => M.proyectos.some(p => p.familia === f.nombre)).map(f => [f.nombre, f.nombre]));
   opciones($("f-eje"), "Todos los ejes (eje principal)", M.ejes.map(e => [e.id, e.nombre]));
-  opciones($("f-ola"), "Todas las olas", unicos("ola").map(v => [v, v]));
+  opciones($("f-ola"), "Todas las olas", [...new Set(M.proyectos.map(olaDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es", {numeric:true})).map(v => [v, v]));
   opciones($("f-origen"), "Todos los orígenes", unicos("origen").map(v => [v, `${v} (${M.proyectos.filter(p => p.origen === v).length})`]));
   filtro.familia = $("f-familia").value; filtro.eje = $("f-eje").value; filtro.ola = $("f-ola").value; filtro.origen = $("f-origen").value;
   /* filtro «Visible»: solo aparece si el Excel tiene esa columna */
@@ -1721,7 +1731,7 @@ function pintarTodo(){
   }
   $("resumen").textContent = M.proyectos.length
     ? `${plural(M.proyectos.length, "proyecto", "proyectos")} · ${horasTxt(suma(M.proyectos))} Recalculadas · ` +
-      (M.proyectos.some(construido) ? `${M.proyectos.filter(construido).length} ya listos · ` : "") +
+      (M.proyectos.some(construido) ? `${M.proyectos.filter(construido).length} ya construidos · ` : "") +
       CUADRANTES.map(c => `${M.proyectos.filter(p => p.q === c.q && !construido(p)).length} en ${c.nombre.toLowerCase()}`).join(", ")
     : (MODO_WEB ? "No hay proyectos para mostrar."
       : modoVisible === "si" ? "No hay proyectos visibles: marca «Sí» en la columna Visible del Excel o elige «Todos» en el filtro Visible."
